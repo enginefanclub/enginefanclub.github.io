@@ -1,0 +1,128 @@
+{
+    "mustardthumb": {
+        "name": "Mustard Thumbnail",
+        "col": "",
+        "default": true,
+        "category": "game"
+    },
+    "ratsthumb": {
+        "name": "Rats Thumbnail",
+        "col": "",
+        "default": true,
+        "category": "game"
+    },
+    "rfdthumb": {
+        "name": "RFD Thumbnail",
+        "col": "",
+        "default": true,
+        "category": "game"
+    },
+    "remoriathumb": {
+        "name": "Remoria Logo",
+        "col": "",
+        "default": true,
+        "category": "game"
+    },
+    "arcanathumb": {
+        "name": "Arcana Thumbnail",
+        "col": "",
+        "default": true,
+        "category": "game"
+    },
+    "black": {
+        "name": "Black",
+        "col": "#000000",
+        "default": true,
+        "category": "colour"
+    },
+    "darkblue": {
+        "name": "Dark Blue",
+        "col": "#0000A8",
+        "default": true,
+        "category": "colour"
+    },
+    "japaneselaurel": {
+        "name": "Japanese Laurel",
+        "col": "#00A800",
+        "default": true,
+        "category": "colour"
+    },
+    "persiangreen": {
+        "name": "Persian Green",
+        "col": "#00A8A8",
+        "default": true,
+        "category": "colour"
+    },
+    "brightred": {
+        "name": "Bright Red",
+        "col": "#A80000",
+        "default": true,
+        "category": "colour"
+    },
+    "flirt": {
+        "name": "Flirt",
+        "col": "#A800A8",
+        "default": true,
+        "category": "colour"
+    },
+    "chelseagem": {
+        "name": "Chelsea Gem",
+        "col": "#A85400",
+        "default": true,
+        "category": "colour"
+    },
+    "silverchalice": {
+        "name": "Silver Chalice",
+        "col": "#A8A8A8",
+        "default": true,
+        "category": "colour"
+    },
+    "emperor": {
+        "name": "Emperor",
+        "col": "#545454",
+        "default": true,
+        "category": "colour"
+    },
+    "dodgerblue": {
+        "name": "Dodger Blue",
+        "col": "#5454FC",
+        "default": true,
+        "category": "colour"
+    },
+    "screaminggreen": {
+        "name": "Screaming Green",
+        "col": "#54FC54",
+        "default": true,
+        "category": "colour"
+    },
+    "aquamarine": {
+        "name": "Aquamarine",
+        "col": "#54FCFC",
+        "default": true,
+        "category": "colour"
+    },
+    "carnation": {
+        "name": "Carnation",
+        "col": "#FC5454",
+        "default": true,
+        "category": "colour"
+    },
+    "pinkflamingo": {
+        "name": "Pink Flamingo",
+        "col": "#FC54FC",
+        "default": true,
+        "category": "colour"
+    },
+    "gorse": {
+        "name": "Gorse",
+        "col": "#FCFC54",
+        "default": true,
+        "category": "colour"
+    },
+    "alabaster": {
+        "name": "Alabaster",
+        "col": "#FCFCFC",
+        "default": true,
+        "category": "colour"
+    }
+}

@@ -16,6 +16,8 @@ let mousex = 0
 let mousey = 0
 let canHover = true
 
+let maxCrittersDisplayed = 40
+
 let totalSpriteCount = 0
 function addSprite(id, isself = false, identifier = "", username = "") {
     totalSpriteCount++
@@ -102,7 +104,13 @@ function draw() {
     ctx.fillStyle = "white";
     ctx.fillRect(0, 0, canvas.width, 150);
 
-    sprites.forEach(spr => {
+    let count_sprites = 0
+
+    sprites.map(spr => {
+        count_sprites++
+
+        if (count_sprites >= maxCrittersDisplayed) return;
+
         if (spr.pos[0] >= canvas.width - SPRITE_SIZE) spr.pos[0] = canvas.width - SPRITE_SIZE
         if (spr.pos[0] <= 0) spr.pos[0] = 0
 
@@ -284,9 +292,28 @@ function resizeCanvasWindow() {
 addEventListener("resize", (event) => { resizeCanvasWindow() })
 
 axios.get('/assets/jsons/critters.json').then(res => {
+
+    try {
+        let getParsedSettings = JSON.parse(localStorage.getItem("efc-settings"))
+
+        if (!getParsedSettings.performance.park.enabled) {
+            canvas_container.style.display = "none"
+            document.getElementById("canvas-spacer").style.display = "none"
+            return
+        }
+        if (getParsedSettings.performance.park.visible_critters != maxCrittersDisplayed) {
+            maxCrittersDisplayed = getParsedSettings.performance.park.visible_critters
+        }
+
+    } catch {
+
+    }
+
     if (res.data) {
 
         SPRITESHEETS = res.data
+
+        addSprite("lake_deity")
 
         resizeCanvasWindow()
         draw()

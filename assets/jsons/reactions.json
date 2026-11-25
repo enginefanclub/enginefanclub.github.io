@@ -1,0 +1,37 @@
+{
+    "veryhappy": {
+        "name": "Very Happy",
+        "pos": [
+            1,
+            0
+        ]
+    },
+    "happy": {
+        "name": "Happy",
+        "pos": [
+            2,
+            0
+        ]
+    },
+    "neutral": {
+        "name": "Neutral",
+        "pos": [
+            3,
+            0
+        ]
+    },
+    "sad": {
+        "name": "Sad",
+        "pos": [
+            4,
+            0
+        ]
+    },
+    "angry": {
+        "name": "Angry",
+        "pos": [
+            5,
+            0
+        ]
+    }
+}

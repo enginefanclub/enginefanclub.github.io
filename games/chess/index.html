@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="./scr/checks.js"></script>
+    <script src="./scr/c.js" defer></script>
+    <style>
+        body {
+            margin: 0;
+            width: 100vw;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #board {
+
+            border: 1px solid black;
+            display: flex;
+            flex-wrap: wrap;
+            aspect-ratio: auto 1/1;
+
+            .tile {
+                aspect-ratio: auto 1/1;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                .piece {
+                    width: 44px;
+                    height: 44px;
+                    object-fit: contain;
+                    image-rendering: pixelated;
+                    transform: scale(140%);
+                    pointer-events: none;
+                }
+            }
+
+            .tile.canmove {
+                background: red !important;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="board">
+
+
+
+    </div>
+
+</body>
+
+</html>

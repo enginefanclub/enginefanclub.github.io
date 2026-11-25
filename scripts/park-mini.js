@@ -46,6 +46,8 @@ function renderSpriteThing(id, isself = false, identifier = "", username = "") {
         "emoteTime": -1,
         hovered: 0
     })
+
+    tick()
 }
 
 function getSpriteGoal() {
@@ -102,6 +104,8 @@ function draw() {
 function clearSpritesArray() {
     spritesArray = []
 }
+
+let SPRITE_ON = false
 
 function tick() {
 
@@ -166,7 +170,7 @@ function tick() {
 }
 
 function resizeCanvasWindow() {
-    draw()
+    //draw()
 }
 
 axios.get('/assets/jsons/critters.json').then(res => {
@@ -174,9 +178,9 @@ axios.get('/assets/jsons/critters.json').then(res => {
 
         SPRITESHEETS = res.data
 
-        resizeCanvasWindow()
-        draw()
-        tick()
+        //resizeCanvasWindow()
+        //draw()
+        //tick()
     }
 })
 

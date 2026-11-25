@@ -32,6 +32,13 @@
             [7,8]
         ]
     },
+    "lake_deity": {
+        "name": "Lake's Deity",
+        "category": "exclusive",
+        "default": false,
+        "idle": [0],
+        "walk": [1,2,3,4]
+    },
     "duck": {
         "name": "Duck",
         "category": "exclusive",

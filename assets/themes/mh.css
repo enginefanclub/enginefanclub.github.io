@@ -1,0 +1,18 @@
+:root {
+    --border-colour: #af9d13;
+}
+
+body {
+    background: url('/assets/site/bg/skye2000\ fractal\ 5.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    image-rendering: optimizeSpeed;
+}
+body::after {
+    background: none;
+}
+
+main {
+    background: none;
+}
