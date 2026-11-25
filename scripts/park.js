@@ -313,8 +313,6 @@ axios.get('/assets/jsons/critters.json').then(res => {
 
         SPRITESHEETS = res.data
 
-        addSprite("lake_deity")
-
         resizeCanvasWindow()
         draw()
         tick()

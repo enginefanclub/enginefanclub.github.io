@@ -1,11 +1,10 @@
-{
-    "red_bauble": {
-        "name": "Red Bauble"
-    },
-    "green_bauble": {
-        "name": "Green Bauble"
-    },
-    "blue_bauble": {
-        "name": "Green Bauble"
-    }
-}
+[
+    "red_bauble",
+    "green_bauble",
+    "blue_bauble",
+    "wreath_ball",
+    "red_light",
+    "green_light",
+    "blue_light",
+    "star"
+]

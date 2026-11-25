@@ -82,6 +82,13 @@
         "idle": [0],
         "walk": [1,2]
     },
+    "flamingo": {
+        "name": "Flamingo",
+        "category": "default",
+        "default": true,
+        "idle": [0],
+        "walk": [1,2, 0]
+    },
 
     
     "26hw_blackcat": {

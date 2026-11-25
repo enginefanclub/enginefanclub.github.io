@@ -37,6 +37,8 @@ let posting = false
 
 let deco = []
 
+let decor
+
 class Vector2 {
     constructor(x, y) {
         this.x = x
@@ -156,6 +158,11 @@ function getCanvasMousePosition(canvas, event) {
 
 TREE.addEventListener("mousedown", (event) => {
     MOUSEDOWN = true
+    select_deco(event)
+})
+
+function select_deco() {
+
     let getMousePosition = getCanvasMousePosition(TREE, event)
     deco.map(decoration => {
         let getImg = decoration.src
@@ -174,27 +181,12 @@ TREE.addEventListener("mousedown", (event) => {
 
         }
     })
-})
+
+}
+
 TREE.addEventListener("touchstart", (event) => {
     MOUSEDOWN = true
-    let getMousePosition = getCanvasMousePosition(TREE, event)
-    deco.map(decoration => {
-        let getImg = decoration.src
-        if (getMousePosition.x >= decoration.position.x &&
-            getMousePosition.x <= decoration.position.x + getImg.width &&
-            getMousePosition.y >= decoration.position.y &&
-            getMousePosition.y <= decoration.position.y + getImg.height &&
-            decoration.draggable &&
-            DRAGGING == null &&
-            DRAGEVENT == null
-        ) {
-            DRAGGING = decoration
-            DRAGEVENT = event
-
-            return;
-
-        }
-    })
+    select_deco(event)
 })
 TREE.addEventListener("mouseup", (event) => {
     MOUSEDOWN = false
@@ -257,3 +249,45 @@ SUBMIT.onclick = function () {
     }, 100);
 
 }
+
+async function setup_dec() {
+
+    try {
+        decor = await axios.get("/assets/jsons/seasonal/christmas_decor.json")
+        decor = decor.data
+
+        let usable = document.getElementById("usable-tab")
+        let grid = document.createElement("div")
+        grid.classList.add("profile-grid")
+        grid.style.maxWidth = `260px`
+
+        usable.appendChild(grid)
+
+        Object.keys(decor).map(key => {
+            let decoration = decor[key]
+
+            let url = `/assets/site/seasonal/xmas/deco/${decoration}.png`
+
+            let item = document.createElement("button")
+            item.classList.add("icon")
+            item.style.background = `url('${url}')`
+            item.style.backgroundSize = `100%`
+            item.style.backgroundColor = "white"
+            item.title = decoration
+            grid.appendChild(item)
+
+            item.onclick = function () {
+
+                draw_sprite(decoration, `deco/${decoration}.png`)
+                toggle_window()
+
+            }
+        })
+
+    } catch (e) {
+        console.error(e)
+    }
+
+}
+
+setup_dec()

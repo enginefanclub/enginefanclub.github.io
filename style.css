@@ -776,6 +776,7 @@ button.danger {
     image-rendering: pixelated;
     background: black;
     background-image: url('/assets/profile/icons.png');
+    background-size: 100%;
     transform: rotate(-1deg) scale(115%);
 }
 
