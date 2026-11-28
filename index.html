@@ -25,6 +25,7 @@
     <script src="/scripts/theme.js"></script>
     <script src="/scripts/park.js" defer></script>
     <script src="/scripts/index.js?v=2" defer></script>
+    <script src="/scripts/tools/countdown.js"></script>
     <style>
         @font-face {
             font-family: 'Cairopixel';
@@ -50,6 +51,14 @@
         </div>
 
         <div class="spacer"></div>
+
+        <div class="countdown">
+            <img src="/assets/site/seasonal/xmas/christmaseventnews.png" alt="" style="border: 1px solid var(--border-colour);width: 100%;">
+            <span id="countdownelm">hi</span>
+            <script>
+                countdown(1796112000000, document.getElementById("countdownelm"))
+            </script>
+        </div>
 
         <div class="primary-content">
             <div class="asidelist">
@@ -88,8 +97,8 @@
                 <div class="wip">
                     <h2>image of the whenever</h2>
                     <article class="game">
-                        <img style="width: 100%;" src="/assets/site/iotd/image0.gif" alt="">
-                        <div class="extra"><a href="/user/#1nning">submitted by 1nning</a></div>
+                        <img style="width: 100%;" src="/assets/site/iotd/lakey.png" alt="">
+                        <div class="extra"><a href="/user/#lake">submitted by lake</a></div>
                     </article>
                 </div>
 

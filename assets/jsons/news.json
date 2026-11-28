@@ -1,5 +1,14 @@
 [
     {
+        "title": "[EVENT] A Merry EFC Christmas! & more",
+        "game": "",
+        "timestamp": 1795908170331,
+        "colour": "#000",
+        "image": "/assets/site/seasonal/xmas/christmaseventnews.png",
+        "metadesc": "The christmas event beginnings, and some news for other things.",
+        "content": "<h2>Merry Christmas!</h2>\n<p>\nYet another event comes Engine Fan Club's way this year, and this time it's for the jolly season! This one's a bit more mechanically packed, albeit just barely and I still have some doubts about the satisfaction but, oh well! Tis the season to be jolly!<br>\nThis is being posted earlier because the Christmas Event update also includes a whole bunch of extra features and qol that I got through in addition.\n</p>\n<h3>event content coming</h3>\n<ul>\n<li>25 new cosmetics (8 icons/9 critters/8 banners)</li>\n<li>+ a free christmas icon</li>\n<li>christmas tree you can decorate (it for now)</li>\n<li>an advent calendar for collecting the presents (cosmetics)</li>\n<li>(after christmas) sending letters to santa(s) for pity</li>\n</ul>\n<p>\nLog in every day from the 1st of December to the 25th to get your Advent Calendar reward + some baubles. Optionally participate in a Best Designed Xmas Tree contest for a chance at an extra exclusive yearly reward for winning (1st, 2nd, 3rd). After the 25th, if you missed any days, you can explore the Christmas magazine and wish for items via letters. Said letters will be publicly available to redeem via others for Baubles. Everybody's Santa!\n</p>\n\n<br>\n\n<h3>website additions, fixes & qol</h3>\n<ul>\n<li>fixed poll results merging into the last previous poll</li>\n<li>new site settings</li>\n<dd>showing/hiding the critter 'park'</dd>\n<dd>limit how many critters are visible at once</dd>\n<li>user image banners</li>\n<li>article reactions (no checks, any <b>user</b> can react)</li>\n<li>1 new default critter (flamingo)</li>\n<li>fixed a rare bug when loading a user's critter on their page</li>\n<li>added a loading status to profile loading (and error handling) for easier debugging</li>\n<li>introduction of a stylised modal that'll be rolled out to replace the default browser alerts</li>\n<li>introduction of a \"connecting\" popup when  making any api requests for clarity and debugging</li>\n<li>fixed an issue with game articles redirecting to incorrect articles</li>\n<li>potentially fixed announcements not displaying in a weird edge case</li>\n</ul>\n\n<br>\n\n<h3>the future after this</h3>\n<p>\nthere'll be a separate article posted once the christmas event starts wrapping up, but once christmas is over and done with i'll have a lot of free time without having to worry about any more seasonal events, and as such i'll be able to prioritise things <i>outside</i> of the site way more.\n</p>"
+    },
+    {
         "title": "[EVENT] Engine Fan Club Halloween Event",
         "game": "",
         "timestamp": 1793399801182,

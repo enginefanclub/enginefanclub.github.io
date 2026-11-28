@@ -15,13 +15,14 @@ let getCSS = ""
 
 function applyTheme(theme, type = null) {
 
+    if (getMonth in cssDict) {
+        getCSS = cssDict[getMonth]
+    }
+    if (`${getDay}-${getMonth}` in cssDict) {
+        getCSS = cssDict[`${getDay}-${getMonth}`]
+    }
+
     if (theme == null || theme == "default" && type == null) {
-        if (getMonth in cssDict) {
-            getCSS = cssDict[getMonth]
-        }
-        if (`${getDay}-${getMonth}` in cssDict) {
-            getCSS = cssDict[`${getDay}-${getMonth}`]
-        }
 
         if (getCSS != "") {
             let element = document.createElement('link');

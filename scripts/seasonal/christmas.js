@@ -16,6 +16,8 @@ const SUBMIT = document.getElementById("submit")
 const TAB_BTNS = document.querySelectorAll(".tabbtn")
 let registeredTabs = []
 
+let getTreeData = []
+
 TAB_BTNS.forEach(tabbtn => {
     registeredTabs.push(tabbtn.getAttribute("data-target-tab"))
     tabbtn.onclick = function () {
@@ -48,23 +50,58 @@ class Vector2 {
 
 let canvasMousePos = new Vector2(0, 0)
 
-function draw_sprite(id, path) {
+function getLetter() {
+    let abc = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
+    return abc.random()
+}
+
+function getDecoIndexByIdentifier(identifier) {
+    let index = false
+
+    for (let i = 0; i < deco.length; i++) {
+        const de = deco[i];
+        if (de.identifier == identifier) {
+            index = i
+            break
+        }
+    }
+    return index
+}
+
+function draw_sprite(id, path, loaded = false, identifier = `${Date.now()}${getLetter()}`) {
     const img = new Image();
     img.src = `/assets/site/seasonal/xmas/${path}`;
     img.style.imageRendering = "pixelated"
     let s = {
         id: id,
+        identifier: identifier,
         src: img,
         position: new Vector2(0, 0),
         draggable: true,
+        path: path,
+        hovering: false,
     }
     if (id == "tree") s.draggable = false;
 
     deco.push(s)
 
+    if (id != "tree" && loaded == false) {
+        console.log(path)
+        let store = {
+            id: id,
+            identifier: identifier,
+            src: path,
+            position: s.position,
+        }
+        getTreeData.push(store)
+        localStorage.setItem("efcxm-tree", JSON.stringify(getTreeData))
+    }
+
+    update_used()
+
     draw()
 
-    return
+    return s
 }
 
 function draw() {
@@ -111,7 +148,9 @@ function tick() {
                 Math.round(canvasMousePos.x - DRAGGING.src.width / 2),
                 Math.round(canvasMousePos.y - DRAGGING.src.height / 2)
             )
-
+            //console.log(deco.indexOf(DRAGGING))
+            getTreeData[deco.indexOf(DRAGGING) - 1].position = DRAGGING.position
+            localStorage.setItem("efcxm-tree", JSON.stringify(getTreeData))
         }
     }
 
@@ -212,11 +251,30 @@ TREE.addEventListener("touchmove", (event) => {
 
 SUBMIT.onclick = function () {
 
+    let mod
+
+    let submitbtn = document.createElement("button")
+    submitbtn.innerText = `Submit Tree`
+    submitbtn.onclick = function () {
+        if (mod) mod.remove();
+        submit_your_tree()
+    }
+
+    mod = showModal(`
+        <h2>Xmas Tree Submission</h2>
+        <p>Are you sure you'd like to submit your tree? <b>You can only do it once</b>, but you don't necessarily have to.</p>
+        `, [submitbtn])
+
+}
+
+function submit_your_tree() {
     posting = true
     TREE.width = 360
     TREE.height = 360
 
     draw()
+
+    showUIConnection()
 
     setTimeout(() => {
         const DATA_URL = TREE.toDataURL()
@@ -234,34 +292,124 @@ SUBMIT.onclick = function () {
         }).then(res => {
             posting = false
             resize_canvas()
-            alert("doned!")
+            hideUIConnection()
+            showModal(`<h2>Xmas Tree Submission</h2>
+                <p>Tree succesfully submitted!</p>`)
         }).catch(e => {
+            hideUIConnection()
             console.error(e);
             posting = false
             resize_canvas()
-            alert("doned!")
             if (e.response && e.response.data) {
-                alert(e.response.data);
+                console.log(e.response.data)
+                showModal(`<h2>(${e.status}) ${e.code}</h2> ${e.response.data}`)
             } else if (e.response) {
-                alert(e.response);
+                console.log(e.response)
+                showModal(`<h2>(${e.status}) ${e.code}</h2>  ${e.response}`)
             }
         })
     }, 100);
+}
+
+function update_used() {
+
+    try {
+        let used = document.getElementById("used-grid")
+
+        used.innerHTML = ``
+
+        deco.map(de => {
+
+            if (de.id == "tree") return;
+
+            console.log(de)
+
+            let row = document.createElement("div")
+            row.classList.add("used-row")
+            row.id = `deco-${de.identifier}`
+
+            let icon = document.createElement("div")
+            icon.classList.add("used-icon")
+            icon.style.backgroundImage = `url('${de.src.src}')`
+
+            let actions = document.createElement("div")
+            actions.classList.add("used-actions")
+
+            let a_delete = document.createElement("button")
+            a_delete.innerText = `DELETE`
+
+            a_delete.onclick = function () {
+
+                let i = getDecoIndexByIdentifier(de.identifier)
+                let di = getDecoIndexByIdentifier(de.identifier) - 1
+
+                deco.splice(i, 1)
+                getTreeData.splice(di, 1)
+
+                localStorage.setItem("efcxm-tree", JSON.stringify(getTreeData))
+
+                row.remove()
+
+            }
+
+            actions.appendChild(a_delete)
+
+
+            row.appendChild(icon)
+            row.appendChild(actions)
+
+            used.appendChild(row)
+
+        })
+
+    } catch (e) {
+        console.log(e)
+    }
 
 }
 
 async function setup_dec() {
 
     try {
+
+        if (localStorage.getItem("efcxm-tree") != null) {
+            getTreeData = localStorage.getItem("efcxm-tree")
+            getTreeData = JSON.parse(getTreeData)
+            console.log("data loaded")
+
+            getTreeData.forEach(item => {
+
+                let add = draw_sprite(item.id, item.src, true, item.identifier)
+                add.position = item.position
+
+            })
+
+        } else {
+            localStorage.setItem("efcxm-tree", JSON.stringify(getTreeData))
+        }
+
+    } catch (e) {
+        console.error(e)
+    }
+
+    try {
         decor = await axios.get("/assets/jsons/seasonal/christmas_decor.json")
         decor = decor.data
 
         let usable = document.getElementById("usable-tab")
+        let used = document.getElementById("used-tab")
+
+        let usedgrid = document.createElement("div")
+        usedgrid.classList.add("profile-grid")
+        //usedgrid.style.maxWidth = `500px`
+        usedgrid.id = `used-grid`
+
         let grid = document.createElement("div")
         grid.classList.add("profile-grid")
         grid.style.maxWidth = `260px`
 
         usable.appendChild(grid)
+        used.appendChild(usedgrid)
 
         Object.keys(decor).map(key => {
             let decoration = decor[key]
@@ -283,6 +431,8 @@ async function setup_dec() {
 
             }
         })
+
+        update_used()
 
     } catch (e) {
         console.error(e)

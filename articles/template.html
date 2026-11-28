@@ -19,6 +19,8 @@
     <script src="/scripts/navbar.js" defer></script>
     <script src="/scripts/news.js" defer></script>
     <script src="/scripts/theme.js"></script>
+    <script src="/scripts/tools/modal.js"></script>
+    <script src="/scripts/reactions.js" defer></script>
 
     <meta name="title" content="{{title}}" />
     <meta name="description" content="{{title}}" />
@@ -39,7 +41,7 @@
 <body>
 
     <main>
-
+        <div id="article-id" data-article-id="{{id}}" hidden></div>
         <div class="headerbar">
             <div class="logobar">
                 <img class="logo" src="/assets/efclogov2.svg" alt="">
@@ -61,26 +63,7 @@
                 </div>
                 <h4 data-timestamp="{{timestamp}}" class="timestamp" id="article-timestamp"></h4>
                 <div class="reactions" id="reactions">
-                    <button>
-                        <div class="icon" style="background-position-x: -32px;"></div>
-                        <span></span>
-                    </button>
-                    <button>
-                        <div class="icon" style="background-position-x: -64px;"></div>
-                        <span></span>
-                    </button>
-                    <button>
-                        <div class="icon" style="background-position-x: -96px;"></div>
-                        <span></span>
-                    </button>
-                    <button>
-                        <div class="icon" style="background-position-x: -128px;"></div>
-                        <span></span>
-                    </button>
-                    <button>
-                        <div class="icon" style="background-position-x: -160px;"></div>
-                        <span></span>
-                    </button>
+
                 </div>
                 <div class="article-container" id="article-container">{{{content}}}</div>
             </div>

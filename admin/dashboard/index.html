@@ -29,9 +29,9 @@
         <aside>
             <nav>
                 <button onclick="window.location.href = '/'">homepage</button>
-                <button onclick="window.location.href = '/admin/dashboard/'">users</button>
-                <button>poll</button>
-                <button disabled>announce</button>
+                <button class="tabbtn" data-target="users-tab">users</button>
+                <button disabled>poll</button>
+                <button class="tabbtn" data-target="announce-tab">announce</button>
                 <button disabled>requests</button>
                 <button disabled>logs</button>
             </nav>
@@ -42,7 +42,7 @@
             <div id="user-tab">
             </div>
             <div id="users-tab">
-                <h5>users</h5>
+                <h3>Users</h3>
                 <table id="user-table">
                     <tr class="head">
                         <th>id</th>
@@ -57,6 +57,17 @@
                         <option value="2">2</option>
                     </select>
                     <button onclick="nextPage()">next page</button>
+                </div>
+            </div>
+
+            <div id="announce-tab" style="display: none;">
+                <h3>Make an Announcement</h3>
+                <p>Moderator announcements are hardcapped at being 15 seconds long.</p>
+                <br>
+                <div>
+                    <input type="text" name="" id="" placeholder="Announcement Text"><br>
+                    <input type="number" name="" id="" value="0" min="15" max="600" placeholder="Duration"><br><br>
+                    <button>Send Announcement</button>
                 </div>
             </div>
 

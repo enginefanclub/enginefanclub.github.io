@@ -1,3 +1,7 @@
+/*
+My own interpretation of the style. Either that, or I forgot where I got reference from.
+*/
+
 :root {
     --list-bg-child: none;
 }
@@ -360,6 +364,7 @@ section.settings {
         border: none;
         box-sizing: border-box;
         padding: 0px;
+
         article.game {
             padding: 5px;
             background: #db6e00;
@@ -368,15 +373,72 @@ section.settings {
             box-shadow: inset 0px 0px 1px black;
             border-radius: 5px;
             box-sizing: border-box;
+
             * {
                 color: black;
             }
         }
+
         h2 {
             margin-bottom: 4px;
         }
     }
 
+}
+
+.overlay {
+    dialog {
+
+        padding: 5px;
+        background: #db6e00;
+        background: linear-gradient(0deg, rgba(219, 110, 0, 1) 0%, rgba(255, 128, 0, 1) 56%, rgba(252, 165, 78, 1) 100%);
+        border: 1px solid rgb(197, 128, 0);
+        box-shadow: inset 0px 0px 1px black;
+        border-radius: 5px;
+        box-sizing: border-box;
+
+    }
+
+    * {
+        color: white;
+    }
+}
+
+.announcement-overlay {
+    .announcement {
+        padding: 5px;
+        background: #db6e00;
+        background: linear-gradient(0deg, rgba(219, 110, 0, 1) 0%, rgba(255, 128, 0, 1) 56%, rgba(252, 165, 78, 1) 100%);
+        border: 1px solid rgb(197, 128, 0);
+        box-shadow: inset 0px 0px 1px black;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    * {
+        color: white;
+    }
+}
+
+.reactions {
+    background: none;
+    button {
+        background: none;
+        border: none;
+        box-shadow: none;
+        * {
+            color: black;
+        }
+    }
+}
+
+.apioverlay::after {
+    color: white;
+}
+
+.calendar tr th {
+    background: linear-gradient(0deg, rgba(219, 110, 0, 1) 0%, rgba(255, 128, 0, 1) 56%, rgba(252, 165, 78, 1) 100%);
+    color: white;
 }
 
 @media screen and (max-width: 775px) {

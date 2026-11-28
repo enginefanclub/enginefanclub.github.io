@@ -10,13 +10,13 @@
     <script src="https://cdn.socket.io/4.8.4/socket.io.min.js"
         integrity="sha384-fBrXvbDtHoeKWJ/hcA6M+YGueiDW+h45I7V6F2kD1S8bOkrF9rZYPLVkCR6BLR/1"
         crossorigin="anonymous"></script>
-    <script src="https://kit.fontawesome.com/299edb3a7d.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
     <script src="/scripts/parksocket.js"></script>
     <script src="/scripts/btns.js" defer></script>
     <script src="/scripts/navbar.js" defer></script>
     <script src="/scripts/theme.js"></script>
-    <script src="/scripts/seasonal/christmas.js" defer></script>
+    <script src="/scripts/seasonal/advent_calendar.js" defer></script>
 </head>
 
 <body>
@@ -36,49 +36,90 @@
 
         <div class="spacer"></div>
 
-        <h2>your christmas tree</h2>
+        <h2>advent calendar</h2>
 
-        <div class="tree-container" id="tree-container">
-            <div class="tree-wrap" id="tree-wrapper">
-                <canvas id="christmas-tree">
-                </canvas>
-            </div>
-            <div class="tree-window">
-                <button class="toggle-window" id="toggle-window" onclick="toggle_window()"><i
-                        class="fa-solid fa-pen"></i></button>
-                <div id="tree-window" class="tree-menu" style="display: none;">
+        <p>
+            Visit this page every day to get a present!
+        </p>
 
-                    <section class="settings">
-
-                        <header class="tab-btns">
-                            <button class="tabbtn sel" data-target-tab="used-tab" id="used-tab-btn">used</button>
-                            <button class="tabbtn" data-target-tab="usable-tab" id="usable-tab-btn">usable</button>
-                        </header>
-
-                        <div class="tabs-container">
-
-                            <div id="used-tab" class="settings-tab alt">
-                                
-                            </div>
-
-                            <div id="usable-tab" class="settings-tab alt" style="display: none;">
-                                
-                            </div>
-
-                        </div>
-
-                    </section>
-
-                </div>
-            </div>
-        </div>
+        <span class="extra" id="timeinfo">This uses UNIX time instead of being local. Currently it is</span>
 
         <div class="spacer"></div>
 
-        <p>You can submit your tree once.</p>
-        <div class="space-between">
-            <button id="submit">submit tree</button>
-        </div>
+        <table class="calendar" id="calendar">
+
+            <tr class="days">
+                <th>Tue 1</th>
+                <th>Wed 2</th>
+                <th>Thu 3</th>
+                <th>Fri 4</th>
+                <th>Sat 5</th>
+                <th>Sun 6</th>
+                <th>Mon 7</th>
+            </tr>
+            <tr class="rewards">
+                <td id="reward" data-day="1">insert reward here</td>
+                <td id="reward" data-day="2">insert reward here</td>
+                <td id="reward" data-day="3">insert reward here</td>
+                <td id="reward" data-day="4">insert reward here</td>
+                <td id="reward" data-day="5">insert reward here</td>
+                <td id="reward" data-day="6">insert reward here</td>
+                <td id="reward" data-day="7">insert reward here</td>
+            </tr>
+            <tr class="days">
+                <th>Tue 8</th>
+                <th>Wed 9</th>
+                <th>Thu 10</th>
+                <th>Fri 11</th>
+                <th>Sat 12</th>
+                <th>Sun 13</th>
+                <th>Mon 14</th>
+            </tr>
+            <tr class="rewards">
+                <td id="reward" data-day="8">insert reward here</td>
+                <td id="reward" data-day="9">insert reward here</td>
+                <td id="reward" data-day="10">insert reward here</td>
+                <td id="reward" data-day="11">insert reward here</td>
+                <td id="reward" data-day="12">insert reward here</td>
+                <td id="reward" data-day="13">insert reward here</td>
+                <td id="reward" data-day="14">insert reward here</td>
+            </tr>
+            <tr class="days">
+                <th>Tue 15</th>
+                <th>Wed 16</th>
+                <th>Thu 17</th>
+                <th>Fri 18</th>
+                <th>Sat 19</th>
+                <th>Sun 20</th>
+                <th>Mon 21</th>
+            </tr>
+            <tr class="rewards">
+                <td id="reward" data-day="15">insert reward here</td>
+                <td id="reward" data-day="16">insert reward here</td>
+                <td id="reward" data-day="17">insert reward here</td>
+                <td id="reward" data-day="18">insert reward here</td>
+                <td id="reward" data-day="19">insert reward here</td>
+                <td id="reward" data-day="20">insert reward here</td>
+                <td id="reward" data-day="21">insert reward here</td>
+            </tr>
+            <tr class="days">
+                <th>Tue 22</th>
+                <th>Wed 23</th>
+                <th>Thu 24</th>
+                <th>Fri 25</th>
+            </tr>
+            <tr class="rewards">
+                <td id="reward" data-day="22">insert reward here</td>
+                <td id="reward" data-day="23">insert reward here</td>
+                <td id="reward" data-day="24">insert reward here</td>
+                <td id="reward" data-day="25">insert reward here</td>
+            </tr>
+
+        </table>
+
+        <p>
+            check for presents under your <a href="tree/">christmas tree!</a>
+        </p>
 
         <div class="spacer"></div>
 

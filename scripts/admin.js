@@ -3,6 +3,22 @@ if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {
     apiURL = "http://localhost:3000"
 }
 
+const TABS = document.querySelectorAll(".tabbtn")
+let RegisteredTabs = []
+TABS.forEach(tabbtn=>{
+    RegisteredTabs.push(tabbtn.getAttribute("data-target"))
+
+    tabbtn.onclick = function () {
+
+        RegisteredTabs.forEach(tab=>{
+            document.getElementById(tab).style.display = "none"
+        })
+
+        document.getElementById(tabbtn.getAttribute("data-target")).style.display = ""
+
+    }
+})
+
 const urlParams = new URLSearchParams(window.location.search);
 const userParam = urlParams.get('user');
 
@@ -158,6 +174,7 @@ async function refreshPage() {
             pageOption.value = page;
         }
         const userTable = getel('user-table');
+        userTable.innerHTML = `` // possibly a fix? cant be sure
         users.forEach(user => {
             const row = document.createElement("tr");
             row.classList.add("user");

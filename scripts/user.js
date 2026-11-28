@@ -96,6 +96,7 @@ async function init() {
         }
 
         load_status("getting user")
+        showUIConnection()
         axios({
             url: (checkingOtherUser) ? `${apiURL}/users/${userName}` : `${apiURL}/myself`,
             method: "GET",
@@ -125,6 +126,7 @@ async function init() {
                 getel("profile-settings").hidden = true;
                 renderSpriteThing(userData.critter_selected)
             }
+            hideUIConnection()
 
             document.title = userData.username + " - Engine Fan Club"
             getel("username").innerText = userData.username;
@@ -297,6 +299,7 @@ async function init() {
 
                     iconButton.onclick = async function () {
                         //if (iconName == userData.icon) return;
+                        showUIConnection()
                         axios({
                             url: `${apiURL}/settings/icon`,
                             method: "POST",
@@ -308,11 +311,13 @@ async function init() {
                             },
                             timeout: 5000
                         }).then(res => {
+                            hideUIConnection()
                             checkedicon.classList.remove("check")
                             iconButton.classList.add("check")
                             checkedicon = iconButton
                             getel('profile-icon').style.background = `url('/assets/profile/icons/${category}/${icon.id}.png')`
                         }).catch(e => {
+                            hideUIConnection()
                             console.error(e);
                             if (e.response && e.response.data) {
                                 alert(e.response.data);
@@ -484,6 +489,7 @@ async function init() {
 
                     bannerButton.onclick = async function () {
                         if (banner.col != "") {
+                            showUIConnection()
                             axios({
                                 url: `${apiURL}/settings/colour`,
                                 method: "POST",
@@ -495,11 +501,13 @@ async function init() {
                                 },
                                 timeout: 5000
                             }).then(res => {
+                                hideUIConnection()
                                 checkedbanner.classList.remove("check")
                                 bannerButton.classList.add("check")
                                 checkedbanner = bannerButton
                                 getel('profile-banner').style.backgroundColor = banner.col;
                             }).catch(e => {
+                                hideUIConnection()
                                 console.error(e);
                                 if (e.response && e.response.data) {
                                     alert(e.response.data);
@@ -509,8 +517,8 @@ async function init() {
                             })
 
                         } else {
-                            alert(`this released early please try again later`)
-                            /*axios({
+                            showUIConnection()
+                            axios({
                                 url: `${apiURL}/settings/banner`,
                                 method: "POST",
                                 headers: {
@@ -521,11 +529,13 @@ async function init() {
                                 },
                                 timeout: 5000
                             }).then(res => {
+                                hideUIConnection()
                                 checkedbanner.classList.remove("check")
                                 bannerButton.classList.add("check")
                                 checkedbanner = bannerButton
                                 getel("profile-banner").style.backgroundImage = `url('/assets/profile/banners/${banner.category}/${banner.id}.png')`
                             }).catch(e => {
+                                hideUIConnection()
                                 console.error(e);
                                 if (e.response && e.response.data) {
                                     alert(e.response.data);
@@ -534,7 +544,7 @@ async function init() {
                                     alert(e.response);
                                     console.error(e.response)
                                 }
-                            })*/
+                            })
                         }
                     }
                 })
@@ -598,7 +608,7 @@ async function init() {
             sethide("window-load", true)
 
         }).catch(e => {
-
+            hideUIConnection()
             console.error(e)
 
             getel("window-missing").innerHTML += `<h2>${e.status} ${e.code}</h2>`

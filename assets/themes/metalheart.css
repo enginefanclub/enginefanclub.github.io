@@ -1,0 +1,70 @@
+/*
+'Metalheart Design' and 'Metalheart Website' can bring up two very different things. Which gets annoying.
+but im gonna draw a lot of inspo from https://herotrap.neocities.org/
+ughhhhh this is too difficult to figure out rn
+*/
+
+/*@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+:root {
+    --border-colour: lightgrey;
+    --mh-accent: rgb(63, 182, 63);
+}
+
+* {
+    font-family: "Quantico", sans-serif;
+    color: black;
+}
+.spacer {
+    border-top: 1px solid var(--mh-accent);
+}
+
+body {
+    background: url('/assets/site/bg/metalheart-green.jpg');
+    background-position: center;
+    background-size: cover;
+}
+
+body::after {
+    all: unset !important;
+}
+
+main {
+    margin-top: 110px;
+    margin-bottom: 50px;
+    border: none;
+    box-shadow: none;
+    border: 1px solid var(--mh-accent);
+    background: url('/assets/site/bg/repeated-square.png');
+    background-position: center;
+    box-shadow: 1px 1px 0px var(--mh-accent);
+
+    >*:nth-child(n+2) {
+        transform: translateY(-90px);
+    }
+
+    nav {
+        background: linear-gradient(0deg, rgb(244, 244, 244) 0%, rgb(244, 244, 244) 50%, rgb(136, 226, 136) 100%);
+        border: 1px solid var(--mh-accent);
+
+        * {
+            color: black;
+        }
+
+        box-shadow: 1px 1px 0px var(--mh-accent);
+    }
+}
+
+.headerbar {
+    transform: translateY(-100%);
+
+    .logobar {
+        h1 {
+            font-family: "Audiowide", sans-serif;
+        }
+    }
+}
+
+.list {
+    background: none;
+}*/

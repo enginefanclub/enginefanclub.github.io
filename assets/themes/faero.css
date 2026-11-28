@@ -1,3 +1,7 @@
+/*
+Heavily inspired by Microsoft's Windows XP Homepage.
+*/
+
 * {
     image-rendering: optimizeSpeed;
 }
@@ -158,12 +162,15 @@ section.settings {
         border: 1px solid #eaeded;
         box-shadow: none;
     }
+
     .categories {
         border: 1px solid #eaeded;
     }
+
     .profile-grid {
         border: 1px solid #eaeded;
     }
+
     .tab-btns {
         button {
             background-color: #ecf4f5;
@@ -266,6 +273,49 @@ select {
 
 body::after {
     all: unset !important;
+}
+
+.overlay {
+    dialog {
+        background: linear-gradient(180deg, #fffffff2 0%, #d7eeffe6 48%, #aedefed9 52%, #cbe7f9e6 100%);
+    }
+}
+
+.announcement-overlay {
+    .announcement {
+        background: none;
+        background: linear-gradient(to top, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 1) 10%, rgba(255, 255, 255, 0.7) 70%, rgba(196, 255, 250, 0.8) 100%);
+        backdrop-filter: blur(4px);
+        margin-top: 62px;
+        margin-bottom: 50px;
+        border: none;
+        box-shadow: none;
+        border: 1px solid black;
+        border-radius: 5px;
+        box-shadow: inset 0px 0px 1px black, 0px 0px 1px black;
+
+        .author {
+            font-weight: 900 !important;
+        }
+    }
+}
+
+.reactions {
+    background: none;
+
+    button {
+        background: none;
+        border: none;
+    }
+}
+
+.apioverlay::after {
+    color: white;
+}
+
+.calendar tr th {
+    background: linear-gradient(180deg, #fffffff2 0%, #d7eeffe6 48%, #aedefed9 52%, #cbe7f9e6 100%);
+    box-shadow: inset 0px 0px 1px black, 0px 0px 1px black;
 }
 
 @media screen and (max-width: 775px) {

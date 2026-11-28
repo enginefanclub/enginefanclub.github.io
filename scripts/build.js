@@ -54,10 +54,13 @@ for (let i = 0; i < Object.keys(games).length; i++) {
     game.id = name;
     let count = 0
 
+    console.log(`building ${name}`)
     game.articleList = articles.map(article => {
+        //console.log(`article ${articles.indexOf(article)} (${article.title}) game: ${article.game}`)
         if (article.game == name) {
+            //console.log(`related game article index: `, articles.indexOf(article))
             return `
-                <a href="../articles/${articles.length - count}">
+                <a href="../articles/${articles.length-articles.indexOf(article)}">
                 <img src="${article.image}">
                     <div class="article-content">
                         <span class="article-metadesc">${article.metadesc}</span>
@@ -67,7 +70,6 @@ for (let i = 0; i < Object.keys(games).length; i++) {
                 </a>
             ` //moment(article.timestamp).fromNow()
         }
-        count++;
     }).join("\n")
     const content = Mustache.render(template, game);
     fs.writeFileSync(`${dist}/games/${name}.html`, content);
