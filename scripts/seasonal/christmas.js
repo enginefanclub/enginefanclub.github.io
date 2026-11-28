@@ -249,7 +249,7 @@ TREE.addEventListener("touchmove", (event) => {
     //console.log(pos)
 })
 
-SUBMIT.onclick = function () {
+/*SUBMIT.onclick = function () {
 
     let mod
 
@@ -265,7 +265,7 @@ SUBMIT.onclick = function () {
         <p>Are you sure you'd like to submit your tree? <b>You can only do it once</b>, but you don't necessarily have to.</p>
         `, [submitbtn])
 
-}
+}*/
 
 function submit_your_tree() {
     posting = true
