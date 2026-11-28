@@ -146,7 +146,7 @@ function move_piece(tile, origin) {
 
             SELECTING = null
 
-            //enemy_move();
+            enemy_move();
 
             //console.log("hi")
 
