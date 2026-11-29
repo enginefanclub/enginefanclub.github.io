@@ -427,7 +427,7 @@ async function setup_dec() {
             item.onclick = function () {
 
                 draw_sprite(decoration, `deco/${decoration}.png`)
-                toggle_window()
+                //1toggle_window()
 
             }
         })
