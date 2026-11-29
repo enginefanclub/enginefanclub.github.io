@@ -61,6 +61,7 @@ function add_piece(pieceObject) {
 
             let piece = document.createElement("div")
             piece.classList.add("piece")
+            piece.classList.add(Object.keys(Side)[pieceObject.side])
             piece.style.backgroundImage = `url('./assets/sheet.png')`
             piece.id = `${pieceObject.side}-${pieceObject.type}-${pieceObject.id}`
             piece.onclick = function () {
