@@ -16,8 +16,6 @@ const SUBMIT = document.getElementById("submit")
 const TAB_BTNS = document.querySelectorAll(".tabbtn")
 let registeredTabs = []
 
-let getTreeData = []
-
 TAB_BTNS.forEach(tabbtn => {
     registeredTabs.push(tabbtn.getAttribute("data-target-tab"))
     tabbtn.onclick = function () {
@@ -30,6 +28,8 @@ TAB_BTNS.forEach(tabbtn => {
         document.getElementById(`${target}-btn`).classList.add("sel")
     }
 })
+
+let getTreeData = []
 
 let MOUSEDOWN = false
 
