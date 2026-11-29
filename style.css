@@ -781,11 +781,15 @@ button.danger {
 }
 
 .profile .display-name {
-    margin-left: 125px;
     height: 40px;
     display: flex;
     align-items: center;
     font-size: calc(24px - var(--font-scale));
+
+    span {
+        display: flex;
+        transform: translateX(125px);
+    }
 }
 
 section {
@@ -1836,9 +1840,11 @@ section.settings {
     flex-direction: column;
     max-height: 256px;
     overflow-x: hidden;
+
     #used-grid {
         max-width: 200px;
     }
+
     .used-row {
         width: 100%;
         height: 60px;
@@ -1859,6 +1865,7 @@ section.settings {
         padding: 2px 4px;
         display: flex;
         gap: 4px;
+
         button {
             height: fit-content;
             padding: 5px;
@@ -1872,6 +1879,7 @@ section.settings {
     position: fixed;
     pointer-events: none;
 }
+
 .apioverlay::after {
     content: "Connecting...";
     float: right;
@@ -1887,10 +1895,12 @@ section.settings {
     display: flex;
     justify-content: center;
     align-items: center;
+
     dialog {
         border: 1px solid var(--border-colour);
         background: var(--nav-colour);
         max-width: 80vw;
+
         hr {
             filter: opacity(0%);
         }
@@ -1983,7 +1993,10 @@ section.settings {
     }
 
     .profile .display-name {
-        margin-left: 67px;
+        span {
+            display: flex;
+            transform: translateX(65px);
+        }
     }
 }
 

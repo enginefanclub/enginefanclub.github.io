@@ -9,9 +9,9 @@ const PROGRESS_CHECK = document.getElementById("progress-check")
 const PROGRESS_FILL = document.getElementById("progress-fill")
 
 //1793404801000
-const HWDATE = 1793404801000
+const HWDATE = Date.now()-1000
 // 1793491200000
-const EXPIRY = 1793491200000
+const EXPIRY = Date.now()*1000
 
 let apiURL = "https://engine.nefarkitti.dev/efc-backend"
 if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {

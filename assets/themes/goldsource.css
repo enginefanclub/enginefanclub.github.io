@@ -1,0 +1,175 @@
+:root {
+    --window-bg: #4b5843;
+    --window-inset: #3c4534;
+}
+
+@font-face {
+    font-family: "Tahoma 8px";
+    src: url('/assets/fonts/Tahoma8px.ttf');
+}
+
+* {
+    font-family: "Tahoma 8px";
+    user-select: none;
+    border-radius: 0px !important;
+    box-shadow: none;
+    border: none;
+    color: white;
+}
+
+body {
+    background: black;
+}
+
+body::after {
+    all: unset !important;
+}
+
+main {
+    box-shadow: inset -1px -1px #282E22, inset 1px 1px rgb(130, 139, 125), inset -1px -1px grey, inset 1px 1px #ff0000;
+    background: var(--window-bg);
+
+    padding: 0px 4px;
+
+    margin: 10px 0px;
+
+    .headerbar {
+        margin-top: 5px;
+    }
+
+    nav {
+        background: none;
+
+        a {
+            box-shadow: inset -1px -1px #282E22, inset 1px 1px rgb(130, 139, 125), inset -1px -1px grey, inset 1px 1px #ff0000;
+            background: var(--window-bg);
+        }
+    }
+
+    img {
+        box-shadow: inset -1px -1px #282E22, inset 1px 1px rgb(130, 139, 125), inset -1px -1px grey, inset 1px 1px #ff0000;
+        background: var(--window-bg);
+        padding: 2px;
+        box-sizing: border-box;
+    }
+
+    .list {
+        box-shadow: inset -1px -1px #889180, inset 1px 1px #282E22, inset -1px -1px #dfdfdf, inset 1px 1px #0a0a0a;
+        background: #3c4534;
+        padding: 1px 5px;
+    }
+
+    .logobar {
+        img {
+            background: none;
+            filter: invert();
+            box-shadow: none;
+        }
+    }
+}
+
+button {
+    box-shadow: inset -1px -1px #282E22, inset 1px 1px rgb(130, 139, 125), inset -1px -1px grey, inset 1px 1px #ff0000;
+    background: var(--window-bg);
+}
+
+section {
+    box-shadow: inset -1px -1px #282E22, inset 1px 1px rgb(130, 139, 125), inset -1px -1px grey, inset 1px 1px #ff0000;
+    background: var(--window-bg);
+}
+
+section.settings {
+    .tab-btns {
+        button {
+            box-shadow: inset -1px -1px var(--window-bg), inset 1px 1px rgb(130, 139, 125);
+            border-right: #282E22 1px solid !important;
+            background: var(--window-bg);
+        }
+    }
+
+    .tabs-container {
+        background: var(--window-bg);
+        box-shadow: none;
+        box-shadow: inset -1px -1px #282E22, inset 1px 1px rgb(130, 139, 125), inset -1px -1px grey, inset 1px 1px #ff0000;
+
+        button.sel {
+            background: #C7B64E;
+            ;
+            color: white;
+        }
+
+        button {
+            background: none;
+            box-shadow: none;
+        }
+
+        .profile-grid {
+            box-shadow: inset -1px -1px #889180, inset 1px 1px #282E22, inset -1px -1px #dfdfdf, inset 1px 1px #0a0a0a;
+            background: #3c4534;
+
+            .icon {
+                background: white;
+                box-shadow: inset -1px -1px #282E22, inset 1px 1px rgb(130, 139, 125), inset -1px -1px grey, inset 1px 1px #ff0000;
+            }
+        }
+
+        .categories {
+            box-shadow: inset -1px -1px #889180, inset 1px 1px #282E22, inset -1px -1px #dfdfdf, inset 1px 1px #0a0a0a;
+            background: #3c4534;
+            padding: 1px;
+            box-sizing: border-box;
+        }
+    }
+}
+
+#window-profile {
+    .profile {
+        box-shadow: none;
+        background: var(--window-bg);
+
+        .banner {
+            box-shadow: none;
+            box-shadow: inset -1px -1px #282E22, inset 1px 1px rgb(130, 139, 125), inset -1px -1px grey, inset 1px 1px #ff0000;
+        }
+
+        .display-name {
+            box-shadow: inset -1px -1px #282E22, inset 1px 1px rgb(130, 139, 125), inset -1px -1px grey, inset 1px 1px #ff0000;
+        }
+    }
+}
+
+button.danger {
+    background: red;
+}
+
+.reactions {
+    button {
+        background: var(--window-bg);
+    }
+}
+
+.wip {
+    border: none;
+    box-shadow: inset -1px -1px #889180, inset 1px 1px #282E22, inset -1px -1px #dfdfdf, inset 1px 1px #0a0a0a;
+    background: #3c4534;
+}
+
+.right .info {
+    box-shadow: inset -1px -1px #889180, inset 1px 1px #282E22, inset -1px -1px #dfdfdf, inset 1px 1px #0a0a0a;
+    background: #3c4534;
+}
+
+.game-tags span {
+    background: var(--window-bg);
+    box-shadow: inset -1px -1px #282E22, inset 1px 1px rgb(130, 139, 125), inset -1px -1px grey, inset 1px 1px #ff0000;
+}
+
+select {
+    background: var(--window-bg);
+    box-shadow: inset -1px -1px #282E22, inset 1px 1px rgb(130, 139, 125), inset -1px -1px grey, inset 1px 1px #ff0000;
+}
+
+input {
+    box-shadow: inset -1px -1px #889180, inset 1px 1px #282E22, inset -1px -1px #dfdfdf, inset 1px 1px #0a0a0a;
+    background: #3c4534;
+}
