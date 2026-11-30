@@ -182,6 +182,11 @@ main {
         text-align: right;
         font-family: "Norwester";
     }
+
+    h3 {
+        font-family: "Norwester";
+    }
+
     * {
         color: var(--primary);
     }
@@ -195,28 +200,37 @@ main {
     padding-top: 22px;
     box-sizing: border-box;
     align-items: end;
+
     a {
         width: 100%;
+
         .article-content {
             display: flex;
             flex-direction: column-reverse;
+
             .article-metadesc {
                 display: flex !important;
                 text-decoration: none;
             }
+
             .article-timestamp {
                 transform: translateY(100%);
                 filter: opacity(80%);
             }
+
             .article-title {
                 transform: translateY(-100%);
                 font-weight: 900;
-            } /*this is really cursed*/
+            }
+
+            /*this is really cursed*/
         }
     }
+
     a:nth-child(n+7) {
         display: none;
     }
+
     * {
         color: #E3A26C;
     }
@@ -233,6 +247,7 @@ main {
 .list.articles.gallery {
     display: flex;
     flex-direction: column;
+
     a:nth-child(n+4) {
         display: none;
     }
@@ -243,6 +258,127 @@ main {
         a {
             width: 100% !important;
             max-width: 100% !important;
+        }
+    }
+}
+
+.apioverlay {
+    font-family: "Norwester";
+    color: var(--primary);
+}
+
+#countdownelm {
+    font-family: "Norwester";
+    color: var(--primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Norwester";
+    color: var(--primary);
+}
+
+.settings section {
+    border: none;
+    border-image: url('/assets/site/borders/raptured_section_border.png') 32 / 19px;
+    padding-top: 16px;
+}
+
+#used-tab {
+    .used-actions {
+        button {
+            background: var(--tertiary);
+            font-weight: 700;
+        }
+    }
+}
+
+#usable-tab {
+    .profile-grid {
+        gap: 1px;
+    }
+}
+
+.poll {
+    .bar {
+        .fill {
+            text-shadow: none;
+        }
+
+        .a {
+            background: #FC3A3A;
+            color: #4AFFA2;
+        }
+
+        .b {
+            background: #FFFFFF;
+            color: #78000A;
+        }
+
+        .c {
+            background: #824A84;
+            color: black;
+        }
+
+        .d {
+            background: #00EADB;
+            color: black;
+        }
+    }
+
+    .tally {
+        .tally-item {
+            .a {
+                background: #FC3A3A;
+                color: #4AFFA2;
+            }
+
+            .b {
+                background: #FFFFFF;
+                color: #78000A;
+            }
+
+            .c {
+                background: #824A84;
+                color: black;
+            }
+
+            .d {
+                background: #00EADB;
+                color: black;
+            }
+        }
+
+        .a {
+            background: #FC3A3A;
+            color: #4AFFA2;
+        }
+
+        .b {
+            background: #FFFFFF;
+            color: #78000A;
+        }
+
+        .c {
+            background: #824A84;
+            color: black;
+        }
+
+        .d {
+            background: #00EADB;
+            color: black;
+        }
+    }
+}
+
+section.settings {
+    & .categories {
+        & button {
+            color: var(--tertiary);
         }
     }
 }

@@ -355,7 +355,20 @@
         "default": false,
         "price": 200,
         "category": "halloween"
-    }
+    },
 
+
+    "26xmaspresent1": {
+        "name": "Christmas Time Flamingo",
+        "default": false,
+        "price": 200,
+        "category": "christmas"
+    },
+    "26xmaspresent2": {
+        "name": "Jolly Dexter",
+        "default": false,
+        "price": 200,
+        "category": "christmas"
+    }
 
 }
