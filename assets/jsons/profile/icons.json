@@ -188,8 +188,6 @@
         "default": false,
         "category": "exclusive"
     },
-
-
     "s_duck": {
         "name": "Duck",
         "pos": [
@@ -253,9 +251,6 @@
         "default": false,
         "category": "secret"
     },
-
-
-
     "26hw_bloodyefclogo": {
         "name": "Bloody E.F.C. Metal Logo",
         "pos": [
@@ -357,7 +352,13 @@
         "category": "halloween"
     },
 
-
+    
+    "default_xmas": {
+        "name": "Default Christmas",
+        "default": true,
+        "price": 0,
+        "category": "christmas"
+    },
     "26xmaspresent1": {
         "name": "Christmas Time Flamingo",
         "default": false,
@@ -370,5 +371,4 @@
         "price": 200,
         "category": "christmas"
     }
-
 }
