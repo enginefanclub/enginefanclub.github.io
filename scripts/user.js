@@ -192,7 +192,8 @@ async function init() {
             if (userData.badges.length >= 1) {
                 let badgeList = document.createElement("div")
                 badgeList.classList.add("badges")
-                userData.badges.forEach(badge => {
+                Object.keys(badgesResponse.data).map(badge => {
+                    if (!userData.badges.includes(badge)) return;
                     let badgeData = badgesResponse.data[badge]
                     let badgeEl = document.createElement("div")
                     badgeEl.classList.add("badge")
