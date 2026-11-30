@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --primary: #FFFFA2;
+    --secondary: #FC3737;
+    --tertiary: #FF9441;
+    --border-colour: #FF9441;
+}
+
+@font-face {
+    font-family: "Norwester";
+    src: url('/assets/fonts/norwester/norwester.ttf');
+}
+
+body {
+    background: black;
+}
+
+body::after {
+    all: unset !important;
+}
+
+nav {
+    background: var(--secondary);
+}
+
+.headerbar {
+    * {
+        font-family: "Norwester";
+        color: var(--primary);
+    }
+
+    .logo {
+        filter: invert(97%) sepia(30%) saturate(969%) hue-rotate(337deg) brightness(105%) contrast(105%);
+    }
+}
+
+* {
+    font-family: "Raleway", sans-serif;
+    color: var(--tertiary);
+    border-radius: 0px !important;
+    box-shadow: none;
+}
+
+button {
+    background: var(--tertiary);
+    color: black;
+    font-weight: 900;
+
+    * {
+        color: black;
+        font-weight: 900;
+    }
+}
+
+.spacer {
+    border-top: 1px solid var(--border-colour);
+}
+
+section {
+    background: black;
+}
+
+.profile {
+    background: #1E1E14;
+    border: none;
+    box-shadow: none;
+
+    .banner {
+        box-shadow: none;
+        border: none;
+        border-bottom: 1px solid #5D5E3F;
+    }
+
+    * {
+        color: #AAAC87;
+    }
+
+    .icon {
+        border: none;
+    }
+}
+
+section.user-details {
+    padding-top: 24px;
+    justify-content: end;
+    border: none;
+    border-image: url('/assets/site/borders/raptured_section_border.png') 32 / 19px;
+    image-rendering: optimizeQuality;
+}
+
+section.user-details::before {
+    content: "USER BASIC INFORMATION";
+    font-family: "Norwester";
+    position: absolute;
+    transform: translateY(-100%);
+    flex-grow: 1;
+}
+
+section.settings {
+    background: none;
+
+    .tab-btns {
+        button {
+            border-radius: 0px;
+            background: black;
+            color: var(--tertiary);
+        }
+    }
+
+    .tabs-container {
+        background: black;
+
+        .categories {
+            button.sel {
+                background: var(--tertiary);
+            }
+        }
+
+        .profile-grid {
+            .icon {
+                background: #653A18;
+                border: none;
+            }
+
+            .banner-col {
+                border: none;
+            }
+        }
+    }
+}
+
+button.danger {
+    background: var(--secondary);
+    color: var(--primary);
+}
+
+.btns img {
+    border: none;
+}
+
+section hr {
+    border: 1px solid var(--tertiary);
+}
+
+select {
+    background: var(--tertiary);
+    color: black;
+    font-weight: 900;
+}
+
+.list {
+    border: 1px solid var(--tertiary);
+    padding: 2px;
+}
+
+.reactions {
+    * {
+        color: var(--tertiary);
+    }
+
+    button {
+        border: none;
+        background: black;
+    }
+}
+
+main {
+    background: black;
+}
+
+.list:not(:has(*)) {
+    border: none;
+}
+
+.wip {
+    border: none;
+    border-image: url('/assets/site/borders/raptured_section_border2.png') 32 / 19px;
+    image-rendering: optimizeQuality;
+
+    h2 {
+        text-align: right;
+        font-family: "Norwester";
+    }
+    * {
+        color: var(--primary);
+    }
+}
+
+.list.articles {
+    border: none;
+    border-image: url('/assets/site/borders/raptured_section_border.png') 32 / 19px;
+    image-rendering: optimizeQuality;
+    padding: 10px;
+    padding-top: 22px;
+    box-sizing: border-box;
+    align-items: end;
+    a {
+        width: 100%;
+        .article-content {
+            display: flex;
+            flex-direction: column-reverse;
+            .article-metadesc {
+                display: flex !important;
+                text-decoration: none;
+            }
+            .article-timestamp {
+                transform: translateY(100%);
+                filter: opacity(80%);
+            }
+            .article-title {
+                transform: translateY(-100%);
+                font-weight: 900;
+            } /*this is really cursed*/
+        }
+    }
+    a:nth-child(n+7) {
+        display: none;
+    }
+    * {
+        color: #E3A26C;
+    }
+}
+
+.list.articles::before {
+    content: "WEBSITE ARTICLES";
+    font-family: "Norwester";
+    position: absolute;
+    transform: translateY(-100%);
+    flex-grow: 1;
+}
+
+.list.articles.gallery {
+    display: flex;
+    flex-direction: column;
+    a:nth-child(n+4) {
+        display: none;
+    }
+}
+
+@media screen and (max-width:775px) {
+    .list.articles.gallery {
+        a {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+    }
+}

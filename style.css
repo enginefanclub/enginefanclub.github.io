@@ -761,6 +761,7 @@ button.danger {
     image-rendering: pixelated;
     box-shadow: inset 0px 0px 4px black;
     background-position: center;
+    background-repeat: no-repeat;
 }
 
 .profile .icon {

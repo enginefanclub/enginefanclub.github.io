@@ -173,3 +173,10 @@ input {
     box-shadow: inset -1px -1px #889180, inset 1px 1px #282E22, inset -1px -1px #dfdfdf, inset 1px 1px #0a0a0a;
     background: #3c4534;
 }
+
+.announcement-overlay {
+    .announcement {
+        box-shadow: inset -1px -1px #282E22, inset 1px 1px rgb(130, 139, 125), inset -1px -1px grey, inset 1px 1px #ff0000;
+        background: var(--window-bg);
+    }
+}
