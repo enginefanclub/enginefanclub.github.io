@@ -626,6 +626,7 @@ async function init() {
 
             getel("window-missing").innerHTML += `<span>${reason}</span><br>`
             getel("window-missing").innerHTML += `<span>Stack trace:</span><br>`
+            getel("window-missing").innerHTML += `<button onclick="logout()">force logout (could fix 401)</button><br>`
             getel("window-missing").innerHTML += `<span>${e.stack}</span>`
 
             sethide("window-missing", false)
