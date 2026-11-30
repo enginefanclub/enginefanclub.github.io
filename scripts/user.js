@@ -624,7 +624,9 @@ async function init() {
                     break;
             }
 
-            getel("window-missing").innerHTML += `<span>${reason}</span>`
+            getel("window-missing").innerHTML += `<span>${reason}</span><br>`
+            getel("window-missing").innerHTML += `<span>Stack trace:</span><br>`
+            getel("window-missing").innerHTML += `<span>${e.stack}</span>`
 
             sethide("window-missing", false)
             sethide("window-load", true)
