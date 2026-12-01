@@ -196,6 +196,8 @@ function getCanvasMousePosition(canvas, event) {
 }
 
 TREE.addEventListener("mousedown", (event) => {
+    event.preventDefault()
+    event.stopPropagation()
     MOUSEDOWN = true
     select_deco(event)
 })
@@ -203,8 +205,10 @@ TREE.addEventListener("mousedown", (event) => {
 function select_deco() {
 
     let getMousePosition = getCanvasMousePosition(TREE, event)
-    deco.map(decoration => {
-        let getImg = decoration.src
+
+    for (let i = deco.length-1; i >= 0; i--) { // prioritise the one on top
+        const decoration = deco[i];
+                let getImg = decoration.src
         if (getMousePosition.x >= decoration.position.x &&
             getMousePosition.x <= decoration.position.x + getImg.width &&
             getMousePosition.y >= decoration.position.y &&
@@ -219,7 +223,7 @@ function select_deco() {
             return;
 
         }
-    })
+    }
 
 }
 
