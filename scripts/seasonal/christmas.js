@@ -206,9 +206,9 @@ function select_deco() {
 
     let getMousePosition = getCanvasMousePosition(TREE, event)
 
-    for (let i = deco.length-1; i >= 0; i--) { // prioritise the one on top
+    for (let i = deco.length - 1; i >= 0; i--) { // prioritise the one on top
         const decoration = deco[i];
-                let getImg = decoration.src
+        let getImg = decoration.src
         if (getMousePosition.x >= decoration.position.x &&
             getMousePosition.x <= decoration.position.x + getImg.width &&
             getMousePosition.y >= decoration.position.y &&
