@@ -1279,9 +1279,7 @@ span.extra {
             border: 1px solid var(--border-colour);
             transform: scale(140%);
             box-sizing: border-box;
-            background: url('/assets/profile/icons.png');
             background-color: white;
-            background-position: -100px -100px;
             image-rendering: pixelated;
         }
     }
@@ -1821,10 +1819,8 @@ section.settings {
     }
 
     #reward {
-        align-items: center;
-
         .reward {
-            width: 100%;
+            width: 50px;
             aspect-ratio: auto 1/1;
             display: flex;
             justify-content: center;

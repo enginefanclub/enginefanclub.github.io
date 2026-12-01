@@ -135,8 +135,11 @@ async function init() {
             getel('profile-banner').style.backgroundColor = userData.badgeColor;
             if (userData.candies >= 1) {
                 getel("show-currency").style.display = ""
-
                 getel("currency-container").innerHTML += `<div><img src="/assets/site/seasonal/halloween/candy_red.png" alt="">${userData.candies}</div>`
+            }
+            if (userData.baubles >= 1) {
+                getel("show-currency").style.display = ""
+                getel("currency-container").innerHTML += `<div><img src="/assets/site/seasonal/xmas/deco/red_bauble.png" alt="">${userData.baubles}</div>`
             }
 
             //TROPHY SETUP
