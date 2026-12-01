@@ -244,6 +244,8 @@ TREE.addEventListener("mousemove", (event) => {
     //console.log(pos)
 })
 TREE.addEventListener("touchmove", (event) => {
+    event.preventDefault()
+    event.stopPropagation()
     let pos = getCanvasMousePosition(TREE, event)
     canvasMousePos = new Vector2(pos.x, pos.y)
     //console.log(pos)
