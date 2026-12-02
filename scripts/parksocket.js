@@ -124,11 +124,11 @@ function updateAnnouncements() {
 
         newAnnouncement.innerHTML = `
         <span class="extra">-- ANNOUNCEMENT --</span>
-        <span class="author">${announcement.author}</span>
+        <span class="author" id="ann-author-${id}"></span>
         <span class="content" id="ann-content-${id}"></span>
         <span class="extra">-- ANNOUNCEMENT --</span>
         `
-
+        document.getElementById(`ann-author-${id}`).innerText = announcement.author
         document.getElementById(`ann-content-${id}`).innerText = announcement.content
 
         ANNOUNCEMENT_OVERLAY.appendChild(newAnnouncement)
