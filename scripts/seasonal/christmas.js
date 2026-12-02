@@ -82,10 +82,11 @@ function draw_sprite(id, path, loaded = false, identifier = `${Date.now()}${getL
         hovering: false,
     }
     if (id == "tree") s.draggable = false;
+    if (id == "bin") s.draggable = false;
 
     deco.push(s)
 
-    if (id != "tree" && loaded == false) {
+    if (id != "tree" && loaded == false && id != "bin") {
         console.log(path)
         let store = {
             id: id,
@@ -131,6 +132,8 @@ function resize_canvas() {
 }
 
 draw_sprite('tree', 'tree.webp')
+let bin = draw_sprite('bin', 'deco/bin.png')
+bin.position = new Vector2(328, 328)
 //draw_sprite('redbaub', 'deco/red_bauble.png')
 
 resize_canvas()
@@ -148,8 +151,7 @@ function tick() {
                 Math.round(canvasMousePos.x - DRAGGING.src.width / 2),
                 Math.round(canvasMousePos.y - DRAGGING.src.height / 2)
             )
-            //console.log(deco.indexOf(DRAGGING))
-            getTreeData[deco.indexOf(DRAGGING) - 1].position = DRAGGING.position
+            getTreeData[deco.indexOf(DRAGGING) - 2].position = DRAGGING.position
             localStorage.setItem("efcxm-tree", JSON.stringify(getTreeData))
         }
     }
@@ -232,15 +234,38 @@ TREE.addEventListener("touchstart", (event) => {
     select_deco(event)
 })
 TREE.addEventListener("mouseup", (event) => {
+    bin_check()
     MOUSEDOWN = false
     DRAGGING = null
     DRAGEVENT = null
 })
 TREE.addEventListener("touchend", (event) => {
+    bin_check()
     MOUSEDOWN = false
     DRAGGING = null
     DRAGEVENT = null
 })
+
+function bin_check() {
+
+    if (canvasMousePos.x >= 328 && canvasMousePos.y >= 328) {
+
+        let i = getDecoIndexByIdentifier(DRAGGING.identifier)
+        let di = getDecoIndexByIdentifier(DRAGGING.identifier) - 2
+
+        deco.splice(i, 1)
+        getTreeData.splice(di, 1)
+
+        console.log(getTreeData)
+        console.log(deco)
+
+        localStorage.setItem("efcxm-tree", JSON.stringify(getTreeData))
+
+        update_used()
+
+    }
+
+}
 
 TREE.addEventListener("mousemove", (event) => {
     let pos = getCanvasMousePosition(TREE, event)
@@ -327,6 +352,7 @@ function update_used() {
         deco.map(de => {
 
             if (de.id == "tree") return;
+            if (de.id == "bin") return;
 
             console.log(de)
 
@@ -347,7 +373,7 @@ function update_used() {
             a_delete.onclick = function () {
 
                 let i = getDecoIndexByIdentifier(de.identifier)
-                let di = getDecoIndexByIdentifier(de.identifier) - 1
+                let di = getDecoIndexByIdentifier(de.identifier) - 2
 
                 deco.splice(i, 1)
                 getTreeData.splice(di, 1)

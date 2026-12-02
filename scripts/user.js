@@ -139,7 +139,7 @@ async function init() {
             }
             if (userData.baubles >= 1) {
                 getel("show-currency").style.display = ""
-                getel("currency-container").innerHTML += `<div><img src="/assets/site/seasonal/xmas/deco/red_bauble.png" alt="">${userData.baubles}</div>`
+                getel("currency-container").innerHTML += `<div><img src="/assets/site/seasonal/xmas/deco/red_decorated_bauble.png" alt="">${userData.baubles}</div>`
             }
 
             //TROPHY SETUP
