@@ -89,6 +89,13 @@
         "idle": [0],
         "walk": [1,2, 0]
     },
+    "bunny": {
+        "name": "Bunny",
+        "category": "default",
+        "default": true,
+        "idle": [0],
+        "walk": [1,2,3,0]
+    },
 
     
     "26hw_blackcat": {
