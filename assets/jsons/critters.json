@@ -96,6 +96,13 @@
         "idle": [0],
         "walk": [1,2,3,0]
     },
+    "lizard": {
+        "name": "Lizard",
+        "category": "exclusive",
+        "default": false,
+        "idle": [0],
+        "walk": [0]
+    },
 
     
     "26hw_blackcat": {
