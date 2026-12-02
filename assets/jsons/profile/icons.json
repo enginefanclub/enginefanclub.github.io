@@ -370,5 +370,11 @@
         "default": false,
         "price": 200,
         "category": "christmas"
+    },
+    "26xmaspresent3": {
+        "name": "Merry Hoppermas",
+        "default": false,
+        "price": 200,
+        "category": "christmas"
     }
 }
