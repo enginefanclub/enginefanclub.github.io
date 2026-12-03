@@ -70,12 +70,40 @@ FONT_SIZE_RANGE.addEventListener("change", (e) => {
     localStorage.setItem("efc-settings", JSON.stringify(user_settings))
     location.reload()
 })
-PARK_VISIBILITY.addEventListener("change", (e)=>{
+PARK_VISIBILITY.addEventListener("change", (e) => {
     user_settings.performance.park.enabled = PARK_VISIBILITY.checked
     localStorage.setItem("efc-settings", JSON.stringify(user_settings))
 })
-VISIBLE_CRITTERS_RANGE.addEventListener("change", (e)=>{
+VISIBLE_CRITTERS_RANGE.addEventListener("change", (e) => {
     VISIBLE_CRITTERS_DISPLAY.innerText = VISIBLE_CRITTERS_RANGE.value
     user_settings.performance.park.visible_critters = VISIBLE_CRITTERS_RANGE.value
     localStorage.setItem("efc-settings", JSON.stringify(user_settings))
 })
+
+function clear_unused_ls() {
+
+    localStorage.removeItem("efcxm-tree")
+    localStorage.removeItem("efchw-doorcd")
+    localStorage.removeItem("efchw-laston")
+
+    window.location.reload()
+
+}
+
+let totalstorage = 0
+Object.keys(localStorage).map(key => {
+    if (!key.startsWith("efc")) return;
+    totalstorage += key.length * 2
+    totalstorage += localStorage[key].length * 2
+})
+let ext = "b"
+if (totalstorage >= 1000) {
+    ext = "kb"
+    totalstorage /= 1000
+}
+if (totalstorage >= 1000) {
+    ext = "mb"
+    totalstorage /=100
+}
+
+document.getElementById(`ls`).innerText = `cleanup unused storage (~${totalstorage}${ext} total storage)`

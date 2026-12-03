@@ -117,13 +117,15 @@ axios.get(`${apiURL}/getpolls`).then(res => {
 
             POLL_LIST.innerHTML += `<a href="/poll/?id=${poll.id}">
                         <div class="article-content">
-                            <span class="article-title">${poll.title}</span>
+                            <span class="article-title" id="poll-title-${poll.id}"></span>
                             <span class="article-timestamp" id="poll-result-${poll.id}" style="display:flex;align-items:center;"></span>
                         </div>
                     </a>`
 
+            document.getElementById(`poll-title-${poll.id}`).innerText = poll.title
             document.getElementById(`poll-result-${poll.id}`).appendChild(colourBall)
-            document.getElementById(`poll-result-${poll.id}`).innerHTML += `<b>${parseOptions[winningi]} (${parseVotes[winningi].length})</b>`
+            document.getElementById(`poll-result-${poll.id}`).innerHTML += `<b><span id="poll-winning-${poll.id}"></span> (${parseVotes[winningi].length})</b>`
+            document.getElementById(`poll-winning-${poll.id}`).innerText = parseOptions[winningi]
         }
 
     });

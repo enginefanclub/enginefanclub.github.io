@@ -376,5 +376,11 @@
         "default": false,
         "price": 200,
         "category": "christmas"
+    },
+    "26xmaspresent4": {
+        "name": "Christmas Sonicle",
+        "default": false,
+        "price": 200,
+        "category": "christmas"
     }
 }

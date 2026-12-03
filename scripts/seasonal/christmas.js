@@ -6,6 +6,7 @@ if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {
 const TREE_CONTAINER = document.getElementById("tree-container")
 const TREE_WRAP = document.getElementById("tree-wrap")
 const TREE = document.getElementById("christmas-tree")
+const SAVE_TREE = document.getElementById("save-tree")
 const ctx = TREE.getContext("2d")
 
 const TREE_WINDOW = document.getElementById("tree-window")
@@ -68,7 +69,7 @@ function getDecoIndexByIdentifier(identifier) {
     return index
 }
 
-function draw_sprite(id, path, loaded = false, identifier = `${Date.now()}${getLetter()}`) {
+function draw_sprite(id, path, identifier = `${Date.now()}${getLetter()}`, loaded = false) {
     const img = new Image();
     img.src = `/assets/site/seasonal/xmas/${path}`;
     img.style.imageRendering = "pixelated"
@@ -86,16 +87,8 @@ function draw_sprite(id, path, loaded = false, identifier = `${Date.now()}${getL
 
     deco.push(s)
 
-    if (id != "tree" && loaded == false && id != "bin") {
-        console.log(path)
-        let store = {
-            id: id,
-            identifier: identifier,
-            src: path,
-            position: s.position,
-        }
-        getTreeData.push(store)
-        localStorage.setItem("efcxm-tree", JSON.stringify(getTreeData))
+    if (loaded) {
+        document.getElementById(`unsaved`).innerHTML = `<i class="fa-solid fa-circle-info"></i> You have unsaved changes!`
     }
 
     update_used()
@@ -151,8 +144,6 @@ function tick() {
                 Math.round(canvasMousePos.x - DRAGGING.src.width / 2),
                 Math.round(canvasMousePos.y - DRAGGING.src.height / 2)
             )
-            getTreeData[deco.indexOf(DRAGGING) - 2].position = DRAGGING.position
-            localStorage.setItem("efcxm-tree", JSON.stringify(getTreeData))
         }
     }
 
@@ -221,7 +212,7 @@ function select_deco() {
         ) {
             DRAGGING = decoration
             DRAGEVENT = event
-
+            document.getElementById(`unsaved`).innerHTML = `<i class="fa-solid fa-circle-info"></i> You have unsaved changes!`
             return;
 
         }
@@ -234,36 +225,102 @@ TREE.addEventListener("touchstart", (event) => {
     select_deco(event)
 })
 TREE.addEventListener("mouseup", (event) => {
-    bin_check()
+    end_move()
     MOUSEDOWN = false
-    DRAGGING = null
     DRAGEVENT = null
 })
 TREE.addEventListener("touchend", (event) => {
-    bin_check()
+    end_move()
     MOUSEDOWN = false
-    DRAGGING = null
     DRAGEVENT = null
 })
 
-function bin_check() {
+function end_move() {
 
     if (canvasMousePos.x >= 328 && canvasMousePos.y >= 328) {
 
-        let i = getDecoIndexByIdentifier(DRAGGING.identifier)
-        let di = getDecoIndexByIdentifier(DRAGGING.identifier) - 2
+        showUIConnection()
+        axios({
+            url: `${apiURL}/xmas/decoration/del/${DRAGGING.identifier}`,
+            method: "POST",
+            headers: {
+                "authorization": localStorage.getItem("efc-usertoken")
+            },
+            timeout: 5000
+        }).then(res => {
+            //console.log(res)
 
-        deco.splice(i, 1)
-        getTreeData.splice(di, 1)
+            let find = false
+            for (let i = 0; i < deco.length; i++) {
+                const de = deco[i];
+                if (de.identifier == DRAGGING.identifier) {
+                    find = true
+                    deco.splice(i, 1)
+                    break;
+                }
+            }
+            if (!find) {
+                console.error(`Could not find decoration ${DRAGGING.identifier}`)
+            }
+            DRAGGING = null
 
-        console.log(getTreeData)
-        console.log(deco)
-
-        localStorage.setItem("efcxm-tree", JSON.stringify(getTreeData))
-
-        update_used()
+            hideUIConnection()
+        }).catch(e => {
+            DRAGGING = null
+            let find = false
+            for (let i = 0; i < deco.length; i++) {
+                const de = deco[i];
+                if (de.identifier == DRAGGING.identifier) {
+                    find = true
+                    deco.splice(i, 1)
+                    break;
+                }
+            }
+            if (!find) {
+                console.error(`Could not find decoration ${DRAGGING.identifier}`)
+            }
+            console.error(e)
+            hideUIConnection()
+            if (e.response && e.response.data) {
+                console.log(e.response.data)
+                showModal(`<h2>(${e.status}) ${e.code}</h2> ${e.response.data}`)
+            } else if (e.response) {
+                console.log(e.response)
+                showModal(`<h2>(${e.status}) ${e.code}</h2>  ${e.response}`)
+            }
+        })
 
     }
+
+}
+
+SAVE_TREE.onclick = function () {
+
+    showUIConnection()
+    axios({
+        url: `${apiURL}/xmas/decoration/save`,
+        method: "POST",
+        headers: {
+            "authorization": localStorage.getItem("efc-usertoken")
+        },
+        data: {
+            deco: deco
+        },
+        timeout: 5000
+    }).then(res => {
+        hideUIConnection()
+        showModal(`Tree saved successfully!`)
+        document.getElementById(`unsaved`).innerHTML = ``
+    }).catch(e => {
+        hideUIConnection()
+        if (e.response && e.response.data) {
+            console.log(e.response.data)
+            showModal(`<h2>(${e.status}) ${e.code}</h2> ${e.response.data}`)
+        } else if (e.response) {
+            console.log(e.response)
+            showModal(`<h2>(${e.status}) ${e.code}</h2>  ${e.response}`)
+        }
+    })
 
 }
 
@@ -280,7 +337,7 @@ TREE.addEventListener("touchmove", (event) => {
     //console.log(pos)
 })
 
-/*SUBMIT.onclick = function () {
+SUBMIT.onclick = function () {
 
     let mod
 
@@ -296,53 +353,44 @@ TREE.addEventListener("touchmove", (event) => {
         <p>Are you sure you'd like to submit your tree? <b>You can only do it once</b>, but you don't necessarily have to.</p>
         `, [submitbtn])
 
-}*/
+}
 
 function submit_your_tree() {
-    posting = true
-    TREE.width = 360
-    TREE.height = 360
-
-    draw()
 
     showUIConnection()
+    axios({
+        url: `${apiURL}/xmas/tree/submit`,
+        method: "POST",
+        headers: {
+            "authorization": localStorage.getItem("efc-usertoken")
+        },
+        timeout: 5000
+    }).then(res => {
+        hideUIConnection()
+        console.log(res.data)
 
-    setTimeout(() => {
-        const DATA_URL = TREE.toDataURL()
+        let img = document.createElement("img")
+        img.src = res.data
+        img.style.width = "360px"
+        img.style.height = "360px"
+        document.body.appendChild(img)
 
-        axios({
-            url: `${apiURL}/xmas/getimage`,
-            method: "POST",
-            headers: {
-                "authorization": localStorage.getItem("efc-usertoken")
-            },
-            data: {
-                data: DATA_URL
-            },
-            timeout: 5000
-        }).then(res => {
-            posting = false
-            resize_canvas()
-            hideUIConnection()
-            showModal(`<h2>Xmas Tree Submission</h2>
-                <p>Tree succesfully submitted!</p>`)
-        }).catch(e => {
-            hideUIConnection()
-            console.error(e);
-            posting = false
-            resize_canvas()
-            if (e.response && e.response.data) {
-                console.log(e.response.data)
-                showModal(`<h2>(${e.status}) ${e.code}</h2> ${e.response.data}`)
-            } else if (e.response) {
-                console.log(e.response)
-                showModal(`<h2>(${e.status}) ${e.code}</h2>  ${e.response}`)
-            }
-        })
-    }, 100);
+    }).catch(e => {
+        hideUIConnection()
+        if (e.response && e.response.data) {
+            console.log(e.response.data)
+            showModal(`<h2>(${e.status}) ${e.code}</h2> ${e.response.data}`)
+        } else if (e.response) {
+            console.log(e.response)
+            showModal(`<h2>(${e.status}) ${e.code}</h2>  ${e.response}`)
+        }
+    })
+
 }
 
 function update_used() {
+
+    return;
 
     try {
         let used = document.getElementById("used-grid")
@@ -353,8 +401,6 @@ function update_used() {
 
             if (de.id == "tree") return;
             if (de.id == "bin") return;
-
-            console.log(de)
 
             let row = document.createElement("div")
             row.classList.add("used-row")
@@ -375,12 +421,7 @@ function update_used() {
                 let i = getDecoIndexByIdentifier(de.identifier)
                 let di = getDecoIndexByIdentifier(de.identifier) - 2
 
-                deco.splice(i, 1)
-                getTreeData.splice(di, 1)
-
-                localStorage.setItem("efcxm-tree", JSON.stringify(getTreeData))
-
-                row.remove()
+                //removal api later
 
             }
 
@@ -401,24 +442,42 @@ function update_used() {
 }
 
 async function setup_dec() {
-
+    document.getElementById("unsaved").innerHTML = ``
     try {
 
-        if (localStorage.getItem("efcxm-tree") != null) {
-            getTreeData = localStorage.getItem("efcxm-tree")
-            getTreeData = JSON.parse(getTreeData)
-            console.log("data loaded")
+        showUIConnection()
+        axios({
+            url: `${apiURL}/xmas/decoration`,
+            method: "GET",
+            headers: {
+                "authorization": localStorage.getItem("efc-usertoken")
+            },
+            timeout: 5000
+        }).then(res => {
+            hideUIConnection()
 
-            getTreeData.forEach(item => {
+            let treeData = res.data
+            let treeDecor = JSON.parse(res.data.decorations)
 
-                let add = draw_sprite(item.id, item.src, true, item.identifier)
-                add.position = item.position
+            console.log(treeDecor)
+
+            treeDecor.forEach(decoration => {
+
+                let s = draw_sprite(decoration.decoration, `deco/${decoration.decoration}.png`, decoration.identifier)
+                s.position = decoration.position
 
             })
 
-        } else {
-            localStorage.setItem("efcxm-tree", JSON.stringify(getTreeData))
-        }
+        }).catch(e => {
+            hideUIConnection()
+            if (e.response && e.response.data) {
+                console.log(e.response.data)
+                showModal(`<h2>(${e.status}) ${e.code}</h2> ${e.response.data}`)
+            } else if (e.response) {
+                console.log(e.response)
+                showModal(`<h2>(${e.status}) ${e.code}</h2>  ${e.response}`)
+            }
+        })
 
     } catch (e) {
         console.error(e)
@@ -429,7 +488,7 @@ async function setup_dec() {
         decor = decor.data
 
         let usable = document.getElementById("usable-tab")
-        let used = document.getElementById("used-tab")
+        //let used = document.getElementById("used-tab")
 
         let usedgrid = document.createElement("div")
         usedgrid.classList.add("profile-grid")
@@ -441,7 +500,7 @@ async function setup_dec() {
         grid.style.maxWidth = `260px`
 
         usable.appendChild(grid)
-        used.appendChild(usedgrid)
+        //used.appendChild(usedgrid)
 
         Object.keys(decor).map(key => {
             let decoration = decor[key]
@@ -458,8 +517,31 @@ async function setup_dec() {
 
             item.onclick = function () {
 
-                draw_sprite(decoration, `deco/${decoration}.png`)
-                //1toggle_window()
+                showUIConnection()
+                axios({
+                    url: `${apiURL}/xmas/decoration/add/${decoration}`,
+                    method: "POST",
+                    headers: {
+                        "authorization": localStorage.getItem("efc-usertoken")
+                    },
+                    timeout: 5000
+                }).then(res => {
+                    hideUIConnection()
+
+                    let s = draw_sprite(res.data.decoration, `deco/${res.data.decoration}.png`, res.data.identifier)
+                    s.position = res.data.position
+                    //document.getElementById(`unsaved`).innerHTML = `<i class="fa-solid fa-circle-info"></i> You have unsaved changes!`
+
+                }).catch(e => {
+                    hideUIConnection()
+                    if (e.response && e.response.data) {
+                        console.log(e.response.data)
+                        showModal(`<h2>(${e.status}) ${e.code}</h2> ${e.response.data}`)
+                    } else if (e.response) {
+                        console.log(e.response)
+                        showModal(`<h2>(${e.status}) ${e.code}</h2>  ${e.response}`)
+                    }
+                })
 
             }
         })
