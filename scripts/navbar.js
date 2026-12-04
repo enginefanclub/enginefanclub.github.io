@@ -7,3 +7,7 @@ NAVBAR.innerHTML = `
             <a href="/user/"><span>user</span></a>
             <a class="event xmas" href="/event/christmas/"><span><div class="icon" style="background-image:url('/assets/site/seasonal/xmas/christmas_tree.png');"></div>event</span></a>
 ` // only just now hit me how long and overly complex this is but whatever
+
+if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+    document.title = `[PROD] ${document.title}`
+}

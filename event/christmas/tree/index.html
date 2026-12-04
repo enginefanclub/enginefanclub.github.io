@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-    
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,10 +10,14 @@
     <script src="https://cdn.socket.io/4.8.4/socket.io.min.js"
         integrity="sha384-fBrXvbDtHoeKWJ/hcA6M+YGueiDW+h45I7V6F2kD1S8bOkrF9rZYPLVkCR6BLR/1"
         crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/299edb3a7d.js" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
     <script src="/scripts/parksocket.js"></script>
     <script src="/scripts/btns.js" defer></script>
     <script src="/scripts/navbar.js" defer></script>
     <script src="/scripts/theme.js"></script>
+    <script src="/scripts/seasonal/christmas.js?v=4" defer></script>
+    <script src="/scripts/tools/modal.js"></script>
 </head>
 
 <body>
@@ -34,9 +38,57 @@
         <div class="spacer"></div>
 
         <h2>your christmas tree</h2>
+        <div id="unsaved" style="margin-bottom: 5px;height: 20px;">
+            <i class="fa-solid fa-circle-info"></i> You have unsaved changes!
+        </div>
+        <div class="tree-container" id="tree-container">
+            <div class="tree-wrap" id="tree-wrapper">
+                <canvas id="christmas-tree">
+                </canvas>
+            </div>
+            <div class="tree-window">
+                <button class="toggle-window" id="toggle-window" onclick="toggle_window()"><i
+                        class="fa-solid fa-pen"></i></button>
+                <button class="tree-save-btn toggle-window" id="save-tree"><i class="fa-solid fa-floppy-disk"></i></button>
+                <div id="tree-window" class="tree-menu" style="display: none;">
+
+                    <section class="settings">
+
+                        <header class="tab-btns">
+                            <!--<button class="tabbtn sel" data-target-tab="used-tab" id="used-tab-btn">placed</button>-->
+                            <button class="tabbtn sel" data-target-tab="usable-tab" id="usable-tab-btn">decorations</button>
+                        </header>
+
+                        <div class="tabs-container">
+                            <!--<div id="used-tab" class="settings-tab alt">
+
+                            </div>-->
+                            <div id="usable-tab" class="settings-tab alt">
+
+                            </div>
+                        </div>
+
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <p>Added decorations will always be on top of the previous decorations</p>
+
+        <p><a href="/event/christmas/">>back to the calendar</a></p>
+
+        <br>
+
         <p>
-            down for maintenance sorry
+            If you'd like, you can also submit your christmas tree for review in a contest! (once, so make it count!)
         </p>
+        <div class="space-between">
+            <button id="submit">submit tree</button>
+        </div>
+
+        <br>
 
         <div class="spacer"></div>
 
