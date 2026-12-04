@@ -382,5 +382,17 @@
         "default": false,
         "price": 200,
         "category": "christmas"
+    },
+    "26xmaspresent5": {
+        "name": "Santa Jane",
+        "default": false,
+        "price": 200,
+        "category": "christmas"
+    },
+    "26xmaspresent6": {
+        "name": "Yuletide Warmth",
+        "default": false,
+        "price": 200,
+        "category": "christmas"
     }
 }

@@ -106,6 +106,7 @@ async function init() {
             timeout: 5000
         }).then(res => {
             userData = res.data;
+            console.log(userData)
             try {
                 if (!checkingOtherUser) {
                     userData.critters = JSON.parse(userData.critters)
