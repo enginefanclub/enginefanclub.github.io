@@ -116,7 +116,7 @@ function updateAnnouncements() {
         }
     }
 
-    let id=0
+    let id = 0
     announcementsArray.forEach(announcement => {
 
         let newAnnouncement = document.createElement("div")
@@ -128,10 +128,11 @@ function updateAnnouncements() {
         <span class="content" id="ann-content-${id}"></span>
         <span class="extra">-- ANNOUNCEMENT --</span>
         `
-        document.getElementById(`ann-author-${id}`).innerText = announcement.author
-        document.getElementById(`ann-content-${id}`).innerText = announcement.content
 
         ANNOUNCEMENT_OVERLAY.appendChild(newAnnouncement)
+
+        document.getElementById(`ann-author-${id}`).innerText = announcement.author
+        document.getElementById(`ann-content-${id}`).innerText = announcement.content
 
         id++
 
