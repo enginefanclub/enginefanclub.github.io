@@ -323,7 +323,7 @@ body::after {
     }
 
     .wip .game a {
-        flex-direction: row;
+        flex-direction: column;
     }
 
 }

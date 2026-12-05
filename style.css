@@ -191,6 +191,9 @@ nav {
             z-index: 3;
         }
 
+        background: #B2C6D5;
+        background: linear-gradient(0deg, rgba(178, 198, 213, 1) 0%, rgba(231, 242, 228, 1) 100%);
+
     }
 
     a.xmas::before {
@@ -1769,6 +1772,10 @@ section.settings {
         }
 
     }
+
+    .tree-save-btn {
+        transform: translateX(-125%) translateY(120%);
+    }
 }
 
 .reactions {
@@ -1993,6 +2000,18 @@ section.settings {
         span {
             display: flex;
             transform: translateX(65px);
+        }
+    }
+
+    nav {
+        flex-direction: column;
+
+        .event.xmas span {
+            transform: none;
+        }
+
+        .event.xmas {
+            margin: 0;
         }
     }
 }
