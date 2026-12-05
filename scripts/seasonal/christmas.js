@@ -237,7 +237,7 @@ TREE.addEventListener("touchend", (event) => {
 
 function end_move() {
 
-    if (canvasMousePos.x >= 328 && canvasMousePos.y >= 328) {
+    if (canvasMousePos.x >= 328 && canvasMousePos.y >= 328 && DRAGGING) {
 
         showUIConnection()
         axios({
@@ -249,6 +249,7 @@ function end_move() {
             timeout: 5000
         }).then(res => {
             //console.log(res)
+            hideUIConnection()
             console.log(`success`)
             let find = false
             for (let i = 0; i < deco.length; i++) {
@@ -264,7 +265,6 @@ function end_move() {
             }
             DRAGGING = null
 
-            hideUIConnection()
         }).catch(e => {
             console.error(e)
             hideUIConnection()
@@ -343,7 +343,7 @@ TREE.addEventListener("touchmove", (event) => {
         <p>Are you sure you'd like to submit your tree? <b>You can only do it once</b>, but you don't necessarily have to.</p>
         `, [submitbtn])
 
-}*/
+}
 
 function submit_your_tree() {
 
@@ -354,17 +354,10 @@ function submit_your_tree() {
         headers: {
             "authorization": localStorage.getItem("efc-usertoken")
         },
-        timeout: 5000
+        timeout: 10000
     }).then(res => {
         hideUIConnection()
-        console.log(res.data)
-
-        let img = document.createElement("img")
-        img.src = res.data
-        img.style.width = "360px"
-        img.style.height = "360px"
-        document.body.appendChild(img)
-
+        showModal(`<h2>Tree Submitted Successfully</h2> wow good job you did it`)
     }).catch(e => {
         hideUIConnection()
         if (e.response && e.response.data) {
@@ -376,7 +369,7 @@ function submit_your_tree() {
         }
     })
 
-}
+}*/
 
 function update_used() {
 
