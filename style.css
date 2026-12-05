@@ -1756,6 +1756,10 @@ section.settings {
 
 .tree-window {
     position: absolute;
+    width: 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 
     .toggle-window {
         aspect-ratio: auto 1/1;
@@ -1771,10 +1775,6 @@ section.settings {
             user-select: none;
         }
 
-    }
-
-    .tree-save-btn {
-        transform: translateX(-125%) translateY(120%);
     }
 }
 
