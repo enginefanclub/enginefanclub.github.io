@@ -210,17 +210,11 @@ button,
 
 .profile {
     .display-name {
-        margin: 0 !important;
         box-sizing: border-box;
-        padding-left: 125px;
     }
 
     .banner {
         box-shadow: none !important;
-    }
-
-    .icon {
-        transform: scale(115%);
     }
 }
 
