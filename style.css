@@ -1756,7 +1756,7 @@ section.settings {
 
 .tree-window {
     position: absolute;
-    width: 0px;
+    width: fit-content;
     display: flex;
     flex-direction: column;
     gap: 4px;
