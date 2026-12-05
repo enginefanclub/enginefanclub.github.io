@@ -249,7 +249,7 @@ function end_move() {
             timeout: 5000
         }).then(res => {
             //console.log(res)
-
+            console.log(`success`)
             let find = false
             for (let i = 0; i < deco.length; i++) {
                 const de = deco[i];
@@ -266,30 +266,20 @@ function end_move() {
 
             hideUIConnection()
         }).catch(e => {
-            DRAGGING = null
-            let find = false
-            for (let i = 0; i < deco.length; i++) {
-                const de = deco[i];
-                if (de.identifier == DRAGGING.identifier) {
-                    find = true
-                    deco.splice(i, 1)
-                    break;
-                }
-            }
-            if (!find) {
-                console.error(`Could not find decoration ${DRAGGING.identifier}`)
-            }
             console.error(e)
             hideUIConnection()
             if (e.response && e.response.data) {
                 console.log(e.response.data)
-                showModal(`<h2>(${e.status}) ${e.code}</h2> ${e.response.data}`)
+                showModal(`<h2>(${e.status}) ${e.code}</h2> ${e.response.data}, decoration not removed`)
             } else if (e.response) {
                 console.log(e.response)
-                showModal(`<h2>(${e.status}) ${e.code}</h2>  ${e.response}`)
+                showModal(`<h2>(${e.status}) ${e.code}</h2>  ${e.response}, decoration not removed`)
             }
+            DRAGGING = null
         })
 
+    } else {
+        DRAGGING = null
     }
 
 }
