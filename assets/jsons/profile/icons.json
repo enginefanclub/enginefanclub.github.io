@@ -394,5 +394,11 @@
         "default": false,
         "price": 200,
         "category": "christmas"
+    },
+    "26xmaspresent7": {
+        "name": "Lucia Christmas",
+        "default": false,
+        "price": 200,
+        "category": "christmas"
     }
 }
