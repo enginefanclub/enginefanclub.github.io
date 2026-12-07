@@ -400,5 +400,11 @@
         "default": false,
         "price": 200,
         "category": "christmas"
+    },
+    "26xmaspresent8": {
+        "name": "Ratt's Family Christmas",
+        "default": false,
+        "price": 200,
+        "category": "christmas"
     }
 }
