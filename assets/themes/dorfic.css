@@ -320,9 +320,23 @@ section.settings {
         background: linear-gradient(0deg, rgba(219, 110, 0, 1) 0%, rgba(255, 128, 0, 1) 56%, rgba(252, 165, 78, 1) 100%);
         border: 1px solid rgb(197, 128, 0);
         border-radius: 0px 0px 5px 5px;
+        box-shadow: none;
 
         * {
             color: white;
+        }
+
+        .settings-tab {
+            .categories {
+                border: 1px solid rgba(255, 128, 0, 1);
+                button {
+                    border: 1px solid rgb(197, 128, 0);
+                    box-shadow: none;
+                }
+            }
+            .profile-grid {
+                border: 1px solid rgba(255, 128, 0, 1);
+            }
         }
     }
 }

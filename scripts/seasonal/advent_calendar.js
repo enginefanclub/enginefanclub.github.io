@@ -59,7 +59,7 @@ async function init(params) {
                         case "icon":
                             getElement.innerHTML += `
                             <div class="reward" style="background-image:url('/assets/profile/icons/christmas/${item[0].id}.png');"></div>
-                            <div style="display:flex;align-items:center;">
+                            <div class="baubles">
                             <img src="/assets/site/seasonal/xmas/deco/red_decorated_bauble.png" alt="">
                             <span>+${item[1]}</span>
                             </div>

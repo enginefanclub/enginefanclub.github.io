@@ -1549,6 +1549,16 @@ section.settings {
     }
 }
 
+section.info {
+    display: flex;
+    gap: 5px;
+    padding-bottom: 10px;
+    i {
+        height: 100%;
+        display: block;
+    }
+}
+
 .poll {
     width: 100%;
 
@@ -1827,15 +1837,20 @@ section.settings {
 
     #reward {
         .reward {
-            width: 50px;
-            aspect-ratio: auto 1/1;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1/1;
+            background-repeat: no-repeat;
+            background-position: center;
             display: flex;
             justify-content: center;
             align-items: center;
             box-sizing: border-box;
-            border: 1px solid var(--border-colour);
             background-size: contain;
         }
+    }
+    .baubles {
+        display: none;
     }
 }
 
