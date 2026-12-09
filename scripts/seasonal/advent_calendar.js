@@ -65,7 +65,15 @@ async function init(params) {
                             </div>
                             `
                             break;
-
+                        case "critter":
+                            getElement.innerHTML += `
+                            <div class="reward critter" style="background-image:url('/assets/sprites/critters/${item[0].id}.png');"></div>
+                            <div class="baubles">
+                            <img src="/assets/site/seasonal/xmas/deco/red_decorated_bauble.png" alt="">
+                            <span>+${item[1]}</span>
+                            </div>
+                            `
+                            break;
                         default:
                             break;
                     }
@@ -91,7 +99,12 @@ async function init(params) {
                                 style="background-image: url('/assets/profile/icons/christmas/${element[0].id}.png')"></div>
                             `
                             break;
-
+                        case "critter":
+                            rewardContent.innerHTML += `
+                                <div class="reward-preview" id="reward-preview"
+                                style="background-image: url('/assets/sprites/critters/${element[0].id}.png')"></div>
+                            `
+                            break;
                         default:
                             break;
                     }

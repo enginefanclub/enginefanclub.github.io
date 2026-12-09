@@ -5,12 +5,12 @@ if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {
 
 const TABS = document.querySelectorAll(".tabbtn")
 let RegisteredTabs = []
-TABS.forEach(tabbtn=>{
+TABS.forEach(tabbtn => {
     RegisteredTabs.push(tabbtn.getAttribute("data-target"))
 
     tabbtn.onclick = function () {
 
-        RegisteredTabs.forEach(tab=>{
+        RegisteredTabs.forEach(tab => {
             document.getElementById(tab).style.display = "none"
         })
 
@@ -141,6 +141,32 @@ function giveToUser(user_id, key, value) {
         data: {
             key,
             value
+        },
+        timeout: 5000
+    }).then(res => {
+        alert("doned!")
+    }).catch(e => {
+        console.error(e);
+        if (e.response && e.response.data) {
+            alert(e.response.data);
+        } else if (e.response) {
+            alert(e.response);
+        }
+    })
+}
+
+function sendMail(recipient, title, content, items = []) {
+    axios({
+        url: `${apiURL}/user/mail/send`,
+        method: "POST",
+        headers: {
+            "authorization": localStorage.getItem("efc-usertoken")
+        },
+        data: {
+            recipient,
+            title,
+            content,
+            items,
         },
         timeout: 5000
     }).then(res => {

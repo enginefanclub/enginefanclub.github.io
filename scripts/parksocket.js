@@ -6,6 +6,7 @@ ANNOUNCEMENT_OVERLAY.classList.add("announcement-overlay")
 let sprites = [];
 let announcementsArray = []
 let spectators = [];
+let received_mail = []
 
 let socket = null;
 
@@ -145,3 +146,82 @@ function updateAnnouncements() {
 }
 
 updateAnnouncements()
+
+function mail_init() {
+
+    let apiURL = "https://engine.nefarkitti.dev/efc-backend"
+    if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+        apiURL = "http://localhost:3000"
+    }
+
+    let getMailEl = document.getElementById("mail-tab")
+    let getMailNotif = document.getElementById("mail-notif")
+
+    axios({
+        url: `${apiURL}/user/mail`,
+        method: "GET",
+        headers: {
+            "authorization": localStorage.getItem("efc-usertoken")
+        },
+        timeout: 5000
+    }).then(res => {
+        getMailEl.style.display = ""
+
+        let unread = 0
+        res.data.map(message => {
+            if (message.read == 0) {
+                unread++
+            }
+        })
+        getMailNotif.innerText = unread
+        received_mail = res.data
+
+        if (unread == 0) {
+            getMailNotif.style.display = "none"
+        }
+
+        if (typeof list_mail == "function") {
+            list_mail()
+        }
+
+    }).catch(e => {
+        console.error(e)
+        switch (e.status) {
+            case 404:
+                getMailEl.style.display = ""
+                break;
+            case 401:
+                console.log(`is not a logged in user to get mail`)
+                break;
+            default:
+                break;
+        }
+    })
+}
+
+/*window.onload = function () {
+    try {
+        mail_init()
+    } catch (error) {
+        console.error(e)
+        console.log(`Probably no axios, so im gonna try to force it`)
+        let element = document.createElement('script');
+        element.setAttribute('src', `https://unpkg.com/axios/dist/axios.min.js`);
+        document.head.appendChild(element);
+        setTimeout(() => {
+            mail_init()
+        }, 500);
+    }
+}*/
+
+function get_server_version() {
+    axios({
+        url: `${apiURL}/version`,
+        method: "GET",
+        timeout: 5000
+    }).then(res => {
+        console.log(res.data)
+    }).catch(e => {
+        console.error(e)
+    })
+}

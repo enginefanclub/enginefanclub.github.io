@@ -511,6 +511,7 @@ async function init() {
                                 bannerButton.classList.add("check")
                                 checkedbanner = bannerButton
                                 getel('profile-banner').style.backgroundColor = banner.col;
+                                getel("profile-banner").style.backgroundImage = ``
                             }).catch(e => {
                                 hideUIConnection()
                                 console.error(e);
