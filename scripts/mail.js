@@ -7,12 +7,16 @@ const mail_list = document.getElementById("mail-list")
 
 function list_mail() {
     mail_list.innerHTML = ``
-    if (received_mail.length == 0) {
+    console.log(received_mail)
+    if (received_mail.mail.length == 0) {
         mail_list.innerHTML = `Your inbox is empty.`
         return;
     }
-    for (let i = 0; i < received_mail.length; i++) {
-        const mail = received_mail[i];
+    for (let i = 0; i < received_mail.mail.length; i++) {
+        const mail = received_mail.mail[i];
+
+        let parseRead = JSON.parse(mail.read)
+
         mail_list.innerHTML += `
                 <a id="mail-${i}">
                 <span class="mail-title" id="mail-${i}-title">this is a new mail you received</span>
@@ -52,7 +56,6 @@ function list_mail() {
                 document.getElementById(`mail-${i}-obtained`).innerHTML = ``
                 for (let j = 0; j < parseItems.length; j++) {
                     const mailItem = parseItems[j];
-                    console.log(mailItem)
 
                     const newDiv = document.createElement("div")
                     newDiv.innerHTML = `<div>x${mailItem.count || 1}</div>`
@@ -107,6 +110,7 @@ function list_mail() {
         },
         timeout: 5000
     }).then(res => {
+        console.log(res)
         console.log(`success`)
     }).catch(e => {
         console.error(e);

@@ -921,6 +921,7 @@ section header span.selected {
     transform: scale(50%);
     margin: -25px;
     image-rendering: pixelated;
+    background-size: 100%;
 }
 
 .profile-grid .banner-col {
@@ -948,6 +949,42 @@ section header span.selected {
     display: flex;
     justify-content: center;
     z-index: 99999999;
+}
+
+.profile-grid.items {
+    flex-wrap: wrap;
+
+    .item {
+        padding: 5px;
+        box-sizing: border-box;
+        max-width: 50%;
+        min-width: 50%;
+        border: 1px solid var(--border-colour);
+        .space-between {
+            gap: 5px;
+            box-sizing: border-box;
+        }
+
+        .item-info {
+            display: flex;
+            flex-direction: column;
+            .item-title {
+                font-weight: 900;
+            }
+            .item-desc {
+                display: block;
+                max-height: 3lh;
+                overflow-y: scroll;
+                box-sizing: border-box;
+                padding-right: 5px;
+            }
+        }
+        button {
+            background: black;
+            padding: 5px 10px;
+            box-sizing: border-box;
+        }
+    }
 }
 
 .trophy:hover::after {
@@ -1059,8 +1096,7 @@ section hr {
     box-sizing: border-box;
     flex-direction: column-reverse;
 
-    a.read {
-    }
+    a.read {}
 
     a {
         box-sizing: border-box;
@@ -1943,6 +1979,7 @@ section.info {
             background-size: contain;
             background-color: white;
         }
+
         .reward.critter {
             background-size: cover;
             background-position: unset;
@@ -1997,6 +2034,7 @@ section.info {
     height: 100dvh;
     position: fixed;
     pointer-events: none;
+    z-index: 999999999999999999999999999999999999999999999;
 }
 
 .apioverlay::after {
@@ -2010,7 +2048,7 @@ section.info {
     height: 100dvh;
     position: fixed;
     background: rgba(0, 0, 0, 0.1);
-    z-index: 99999;
+    z-index: 999999999;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -2019,6 +2057,7 @@ section.info {
         border: 1px solid var(--border-colour);
         background: var(--nav-colour);
         max-width: 80vw;
+        box-shadow: inset 0px 0px 2px black;
 
         hr {
             filter: opacity(0%);
@@ -2127,6 +2166,28 @@ section.info {
 
         .event.xmas {
             margin: 0;
+        }
+    }
+
+    .profile-grid.items {
+        .item {
+            max-width: 100%;
+            min-width: 100%;
+        }
+    }
+}
+
+.main-profile {
+    section.settings {
+        .profile-grid {
+            .icon {
+                background-size: unset;
+            }
+        }
+        #icons-grid-default {
+            .icon {
+                background-size: 100%;
+            }
         }
     }
 }

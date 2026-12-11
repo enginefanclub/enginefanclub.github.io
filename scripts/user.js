@@ -2,6 +2,7 @@ let apiURL = "https://engine.nefarkitti.dev/efc-backend"
 if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {
     apiURL = "http://localhost:3000"
 }
+let itemJSON
 let critterJSON
 
 let userData = null;
@@ -41,8 +42,12 @@ async function init() {
         const trophiesResponse = await axios.get("/assets/jsons/profile/trophies.json?v=9")
         load_status("loading banners.json")
         const bannersResponse = await axios.get("/assets/jsons/profile/banners.json")
+        load_status("loading items.json")
+        const itemsResponse = await axios.get("/assets/jsons/items.json")
 
         const userName = window.location.hash.replace("#", "");
+
+        itemJSON = itemsResponse.data
 
         let organisedIcons = {}
         let organisedCritters = {}
@@ -112,6 +117,7 @@ async function init() {
                     userData.critters = JSON.parse(userData.critters)
                     userData.trophies = JSON.parse(userData.trophies)
                     userData.exclusive_icons = JSON.parse(userData.exclusive_icons);
+                    userData.items = JSON.parse(userData.items)
                 }
                 userData.badges = JSON.parse(userData.badges)
             } catch (e) {
@@ -120,6 +126,7 @@ async function init() {
                 userData.badges = [];
                 userData.trophies = [];
                 userData.exclusive_icons = [];
+                userData.items = JSON.parse(userData.items)
             }
             load_status("")
             if (checkingOtherUser) {
@@ -294,7 +301,7 @@ async function init() {
                     let iconButton = document.createElement("button")
                     iconButton.classList.add("icon")
                     iconButton.id = icon.id
-                    iconButton.style.background = `url('/assets/profile/icons/${icon.category}/${icon.id}.png')`
+                    iconButton.style.backgroundImage = `url('/assets/profile/icons/${icon.category}/${icon.id}.png')`
                     grid.appendChild(iconButton)
 
                     if (userData.icon == icon.id) {
@@ -320,7 +327,7 @@ async function init() {
                             checkedicon.classList.remove("check")
                             iconButton.classList.add("check")
                             checkedicon = iconButton
-                            getel('profile-icon').style.background = `url('/assets/profile/icons/${category}/${icon.id}.png')`
+                            getel('profile-icon').style.backgroundImage = `url('/assets/profile/icons/${category}/${icon.id}.png')`
                         }).catch(e => {
                             hideUIConnection()
                             console.error(e);
@@ -364,6 +371,7 @@ async function init() {
             console.log(getOwnedCritterCategories)
 
             let checkedcritter
+            let critterAlts = document.getElementById("critter-alts")
             getOwnedCritterCategories.forEach(category => {
 
                 let getCategory = organisedCritters[category]
@@ -397,13 +405,26 @@ async function init() {
                     critterButton.style.backgroundImage = `url('/assets/sprites/critters/${critter.id}.png')`
                     grid.appendChild(critterButton)
 
-                    if (userData.critter_selected == critter.id) {
+                    if (userData.critter_selected.split("+")[0] == critter.id) {
                         critterButton.classList.add("check");
                         checkedcritter = critterButton
-                        CRITTER_PREVIEW.style.backgroundImage = `url('/assets/sprites/critters/${critter.id}.png')`
-                        CRITTER_INFO.innerText = critter.name
-                        localStorage.setItem("efc-critter", critter.id)
+                        //CRITTER_PREVIEW.style.backgroundImage = `url('/assets/sprites/critters/${critter.id}.png')`
+                        //CRITTER_INFO.innerText = critter.name
+                        localStorage.setItem("efc-critter", userData.critter_selected)
                         renderSpriteThing(localStorage.getItem("efc-critter"))
+                        if ("alts" in critter) {
+                            critterAlts.style.display = ""
+                            critterAlts.innerHTML = `
+                            <option value="none">default</option>`
+                            critter.alts.forEach(alt => {
+                                critterAlts.innerHTML += `<option value="${alt}">${alt}</option>`
+                            })
+                            if (userData.critter_selected.split("+").length > 1) {
+                                critterAlts.value = userData.critter_selected.split("+")[1]
+                            }
+                        } else {
+                            critterAlts.style.display = "none"
+                        }
                     }
 
                     critterButton.onclick = function () {
@@ -418,6 +439,32 @@ async function init() {
                             checkedcritter = critterButton
                             CRITTER_PREVIEW.style.backgroundImage = `url('/assets/sprites/critters/${critter.id}.png')`
                             CRITTER_INFO.innerText = critter.name
+                            if ("alts" in critter) {
+                                critterAlts.style.display = ""
+                                critterAlts.innerHTML = `
+                            <option value="none">default</option>`
+                                critter.alts.forEach(alt => {
+                                    critterAlts.innerHTML += `<option value="${alt}">${alt}</option>`
+                                })
+                            } else {
+                                critterAlts.style.display = "none"
+                            }
+                        }
+                    }
+
+                    critterAlts.onchange = function () {
+                        let getCritter = localStorage.getItem("efc-critter")
+                        if (getCritter) {
+                            let getCritterNewString = getCritter.split("+")[0]
+                            if (critterAlts.value != "none") {
+                                getCritterNewString = `${getCritter}+${critterAlts.value}`
+                            }
+                            console.log(critterAlts.value)
+                            console.log(getCritterNewString)
+                            localStorage.setItem("efc-critter", getCritterNewString)
+                            clearSpritesArray()
+                            renderSpriteThing(getCritterNewString)
+                            socket.emit('changesprite', getCritterNewString);
                         }
                     }
                 })
@@ -479,7 +526,7 @@ async function init() {
                     bannerButton.id = banner.id
                     //iconButton.style.background = `url('/assets/profile/icons/${icon.category}/${icon.id}.png')`
 
-                    if (banner.col != "") {
+                    if (banner.col != "" && banner.col != "IMAGE") {
                         bannerButton.style.backgroundColor = banner.col
                     } else {
                         bannerButton.style.backgroundImage = `url('/assets/profile/banners/${banner.category}/${banner.id}.png')`
@@ -487,13 +534,18 @@ async function init() {
 
                     grid.appendChild(bannerButton)
 
-                    if (userData.banner_selected == banner.id || userData.badgeColor == banner.col) {
+                    if (userData.banner_selected == banner.id) {
+                        bannerButton.classList.add("check");
+                        checkedbanner = bannerButton
+                    } else if (userData.badgeColor == banner.col) {
                         bannerButton.classList.add("check");
                         checkedbanner = bannerButton
                     }
 
+
+
                     bannerButton.onclick = async function () {
-                        if (banner.col != "") {
+                        if (banner.col != "" && banner.col != "IMAGE") {
                             showUIConnection()
                             axios({
                                 url: `${apiURL}/settings/colour`,
@@ -556,59 +608,49 @@ async function init() {
                 })
                 BANNERS_TAB.appendChild(grid)
             })
-            /*const BANNERS_TAB = document.getElementById("banners-tab")
+            // INVENTORY BANNERS
 
-            const bannersJSON = bannersResponse.data
-            const bannerKeys = Object.keys(bannersJSON)
-            let checkedbanner
-            let grid = document.createElement("div")
-            grid.classList.add("profile-grid")
-            grid.id = `banners-grid-default`
+            // INVENTORY ITEMS
+            const ITEMS_GRID = document.getElementById("items-grid")
+            let registeredItems = []
+            if (userData.items.length >= 1) {
+                getel("items-tab-btn").innerText = `items (${userData.items.length})`
+            }
+            userData.items.forEach(item => {
 
-            BANNERS_TAB.appendChild(grid)
-            bannerKeys.forEach(key => {
-                const banner = bannersJSON[key]
-                let bannerButton = document.createElement("button")
-                bannerButton.classList.add("icon")
-                bannerButton.id = banner.col.replace("#", "");
-                bannerButton.style.background = banner.col
-                grid.appendChild(bannerButton)
+                if (registeredItems.includes(item)) {
+                    let getEle = document.getElementById(`${item}-count`)
+                    getEle.setAttribute("data-count", parseInt(getEle.getAttribute("data-count")) + 1)
+                    getEle.innerText = `x${getEle.getAttribute("data-count")}`
+                    return
+                };
+                registeredItems.push(item)
 
-                if (userData.badgeColor == banner.col) {
-                    bannerButton.classList.add("check");
-                    checkedbanner = bannerButton
-                }
-                if (banner.col != "") {
-                    bannerButton.setAttribute("data-colour", true)
-                }
+                const itemDiv = document.createElement("div")
+                itemDiv.classList.add("item")
+                itemDiv.id = `item-${item}`
 
-                bannerButton.onclick = function () {
-                    axios({
-                        url: `${apiURL}/settings/colour`,
-                        method: "POST",
-                        headers: {
-                            "authorization": localStorage.getItem("efc-usertoken")
-                        },
-                        data: {
-                            colour: banner.col
-                        },
-                        timeout: 5000
-                    }).then(res => {
-                        checkedbanner.classList.remove("check")
-                        bannerButton.classList.add("check")
-                        checkedbanner = bannerButton
-                        getel('profile-banner').style.backgroundColor = banner.col;
-                    }).catch(e => {
-                        console.error(e);
-                        if (e.response && e.response.data) {
-                            alert(e.response.data);
-                        } else if (e.response) {
-                            alert(e.response);
-                        }
-                    })
-                }
-            })*/
-            //INVENTORY BANNERS
+                itemDiv.innerHTML = `
+                                <div class="space-between">
+                                    <img src="/assets/items/${item}.png" alt="">
+                                    <div class="item-info">
+                                        <span class="item-title" id="${item}-title">Christmas Calendar Voucher</span>
+                                        <span class="item-desc" id="${item}-desc">Claim the earliest missed Advent Calendar reward.</span>
+                                    </div>
+                                </div>
+                                <div class="space-between">
+                                    <span id="${item}-count" data-count="1">x1</span>
+                                    <button onclick="useitem('${item}')">Use</button>
+                                </div>
+                `
+
+                ITEMS_GRID.appendChild(itemDiv)
+
+                document.getElementById(`${item}-title`).innerText = itemJSON[item].name
+                document.getElementById(`${item}-desc`).innerText = itemJSON[item].desc
+
+            })
+            // INVENTORY ITEMS
 
             sethide("window-profile", false)
             sethide("window-load", true)
@@ -643,6 +685,59 @@ async function init() {
     } else {
         sethide("window-auth", false);
         sethide("window-load", true);
+    }
+}
+
+function useitem(id) {
+    let getItem = itemJSON[id]
+
+    let useBTN = document.createElement("button")
+    useBTN.innerText = `Use`
+
+    let usemodal = showModal(`
+        <div class="space-between" style="gap:5px;">
+        <img src="/assets/items/${id}.png">
+        <div style="display:flex;flex-direction:column;">
+        <h3>${getItem.name}</h3>
+        <p>${getItem.desc}</p>
+        </div>
+        </div>
+        `, [useBTN])
+
+    useBTN.onclick = function () {
+        showUIConnection()
+        axios({
+            url: `${apiURL}/user/item/${id}`,
+            method: "POST",
+            headers: {
+                "authorization": localStorage.getItem("efc-usertoken")
+            },
+            timeout: 5000
+        }).then(res => {
+            hideUIConnection()
+
+            switch (res.status) {
+                case 200:
+                    usemodal.remove()
+                    window.location.reload()
+                    break;
+                default:
+                    usemodal.remove()
+                    showModal(`Could not use item ${getItem.name}`)
+                    break;
+            }
+
+        }).catch(e => {
+            hideUIConnection()
+            console.error(e);
+            if (e.response && e.response.data) {
+                alert(e.response.data);
+                console.error(e.response.data)
+            } else if (e.response) {
+                alert(e.response);
+                console.error(e.response)
+            }
+        })
     }
 }
 

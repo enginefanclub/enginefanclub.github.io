@@ -168,8 +168,8 @@ function mail_init() {
         getMailEl.style.display = ""
 
         let unread = 0
-        res.data.map(message => {
-            if (message.read == 0) {
+        res.data.mail.map(message => {
+            if (!message.read.includes(res.data.user)) {
                 unread++
             }
         })
@@ -199,7 +199,7 @@ function mail_init() {
     })
 }
 
-/*window.onload = function () {
+window.onload = function () {
     try {
         mail_init()
     } catch (error) {
@@ -212,7 +212,7 @@ function mail_init() {
             mail_init()
         }, 500);
     }
-}*/
+}
 
 function get_server_version() {
     axios({

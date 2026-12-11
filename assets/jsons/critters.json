@@ -174,5 +174,13 @@
         "default": false,
         "idle": [0, 1],
         "walk": [2,3,4,5]
+    },
+    "26xmaspresent12": {
+        "name": "TBD",
+        "category": "christmas",
+        "price": 50,
+        "default": false,
+        "idle": [0, 1],
+        "walk": [2,3,4,5]
     }
 }

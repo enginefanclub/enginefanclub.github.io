@@ -89,6 +89,11 @@
         "default": true,
         "category": "default"
     },
+    "3djanepleb": {
+        "name": "Overly Realistic Jane",
+        "default": true,
+        "category": "default"
+    },
     "1nning": {
         "name": "1nning",
         "pos": [

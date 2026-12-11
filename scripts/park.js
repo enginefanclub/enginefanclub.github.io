@@ -72,7 +72,14 @@ function getSpriteGoal() {
 
 function renderSprite(spr) {
     let sprstate = ""
-    let sheets = SPRITESHEETS[spr.id]
+    let splitSprId = spr.id.split("+")
+
+    let sheets
+    if (splitSprId.length == 1) {
+        sheets = SPRITESHEETS[spr.id]
+    } else {
+        sheets = SPRITESHEETS[splitSprId[0]]
+    }
 
     let spritesheet = `/assets/sprites/critters/${spr.id}.png`
     let toRender
@@ -172,6 +179,15 @@ function tick() {
     }
 
     sprites.forEach(sprite => {
+
+        let SPRITEID = sprite.id
+        let splitSprId = sprite.id.split("+")
+        if (splitSprId.length == 1) {
+            SPRITEID = sprite.id
+        } else {
+            SPRITEID = splitSprId[0]
+        }
+
         if (sprite.goal != 0) {
             sprite.state = "walk"
             if (sprite.goal < sprite.pos[0]) {
@@ -194,8 +210,8 @@ function tick() {
             if (sprite.state == "idle") {
 
                 if (Math.random() * 100 <= 1 && sprite.state != "emote") {
-                    if ("emotes" in SPRITESHEETS[sprite.id]) {
-                        let sprite_emotes = SPRITESHEETS[sprite.id].emotes
+                    if ("emotes" in SPRITESHEETS[SPRITEID]) {
+                        let sprite_emotes = SPRITESHEETS[SPRITEID].emotes
                         sprite.state = "emote"
                         sprite.emote = sprite_emotes[getRandomInt(sprite_emotes.length)]
                     }

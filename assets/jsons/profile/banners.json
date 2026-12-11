@@ -1,31 +1,31 @@
 {
     "mustardthumb": {
         "name": "Mustard Thumbnail",
-        "col": "",
+        "col": "IMAGE",
         "default": true,
         "category": "game"
     },
     "ratsthumb": {
         "name": "Rats Thumbnail",
-        "col": "",
+        "col": "IMAGE",
         "default": true,
         "category": "game"
     },
     "rfdthumb": {
         "name": "RFD Thumbnail",
-        "col": "",
+        "col": "IMAGE",
         "default": true,
         "category": "game"
     },
     "remoriathumb": {
         "name": "Remoria Logo",
-        "col": "",
+        "col": "IMAGE",
         "default": true,
         "category": "game"
     },
     "arcanathumb": {
         "name": "Arcana Thumbnail",
-        "col": "",
+        "col": "IMAGE",
         "default": true,
         "category": "game"
     },

@@ -43,11 +43,17 @@ function showModal(html = "No HTML for this modal set", btns = []) {
 
     dialog.appendChild(document.createElement("hr"))
 
+    let btnDiv = document.createElement("div")
+    btnDiv.style.display = "flex"
+    btnDiv.style.gap = "5px"
+    btnDiv.style.justifyContent = "center"
+    dialog.appendChild(btnDiv)
+
     btns.forEach(btn=>{
-        dialog.appendChild(btn)
+        btnDiv.appendChild(btn)
     })
 
-    dialog.appendChild(closeBTN)
+    btnDiv.appendChild(closeBTN)
 
     document.body.prepend(modaloverlay)
 
