@@ -92,6 +92,9 @@
     "bunny": {
         "name": "Bunny",
         "category": "default",
+        "alts": [
+            "flop"
+        ],
         "default": true,
         "idle": [0],
         "walk": [1,2,3,0]
