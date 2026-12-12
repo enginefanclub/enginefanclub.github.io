@@ -8,7 +8,7 @@ const mail_list = document.getElementById("mail-list")
 function list_mail() {
     mail_list.innerHTML = ``
     console.log(received_mail)
-    if (received_mail.mail.length == 0) {
+    if (received_mail.mail.length == 0 || received_mail.length == 0) {
         mail_list.innerHTML = `Your inbox is empty.`
         return;
     }

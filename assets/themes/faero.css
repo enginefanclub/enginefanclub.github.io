@@ -312,6 +312,38 @@ body::after {
     box-shadow: inset 0px 0px 1px black, 0px 0px 1px black;
 }
 
+.list.mail {
+    a {
+        background: linear-gradient(180deg, #fffffff2 0%, #d7eeffe6 48%, #aedefed9 52%, #cbe7f9e6 100%);
+        box-shadow: inset 0px 0px 1px black, 0px 0px 1px black;
+    }
+
+    .mail-items {
+        >div {
+            >div {
+                color: white;
+            }
+        }
+    }
+
+    a:nth-child(2n) {
+        background: linear-gradient(180deg, #fffffff2 0%, #d7eeffe6 48%, #aedefed9 52%, #cbe7f9e6 100%);
+        box-shadow: inset 0px 0px 1px black, 0px 0px 1px black;
+    }
+}
+
+.profile-grid.items {
+    .item {
+        background: linear-gradient(180deg, #fffffff2 0%, #d7eeffe6 48%, #aedefed9 52%, #cbe7f9e6 100%);
+        box-shadow: inset 0px 0px 1px black, 0px 0px 1px black;
+
+        button {
+            background: linear-gradient(180deg, #fffffff2 0%, #d7eeffe6 48%, #aedefed9 52%, #cbe7f9e6 100%);
+            box-shadow: inset 0px 0px 1px black, 0px 0px 1px black;
+        }
+    }
+}
+
 @media screen and (max-width: 775px) {
 
     .primary-content {

@@ -166,19 +166,21 @@ function mail_init() {
         timeout: 5000
     }).then(res => {
         getMailEl.style.display = ""
-
-        let unread = 0
-        res.data.mail.map(message => {
-            if (!message.read.includes(res.data.user)) {
-                unread++
-            }
-        })
-        getMailNotif.innerText = unread
         received_mail = res.data
 
-        if (unread == 0) {
-            getMailNotif.style.display = "none"
-        }
+        if (!window.location.toString().split("/").includes("mail")) {
+            let unread = 0
+            res.data.mail.map(message => {
+                if (!message.read.includes(res.data.user)) {
+                    unread++
+                }
+            })
+            getMailNotif.innerText = unread
+
+            if (unread == 0) {
+                getMailNotif.style.display = "none"
+            }
+        };
 
         if (typeof list_mail == "function") {
             list_mail()

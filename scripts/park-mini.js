@@ -89,7 +89,7 @@ function renderSprite(spr) {
     if (ticks % animfreq == 0) spr.frame++;
     if (spr.frame > animLength - 1) spr.frame = 0;
 
-    spr.src.src = spritesheet
+    //spr.src.src = spritesheet
 
     ctx.drawImage(spr.src, SPRITE_SIZE * toRender, SPRITE_SIZE * spr.facing, SPRITE_SIZE, SPRITE_SIZE, spr.pos[0], spr.pos[1], SPRITE_SIZE, SPRITE_SIZE)
 }

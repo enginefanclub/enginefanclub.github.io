@@ -180,3 +180,35 @@ input {
         background: var(--window-bg);
     }
 }
+
+.list.mail {
+    background: var(--window-inset);
+
+    a {
+        background: var(--window-bg);
+    }
+
+    a:nth-child(2n) {
+        background: var(--window-bg);
+    }
+
+}
+
+.profile-grid.items {
+    .item {
+        box-shadow: inset -1px -1px #282E22, inset 1px 1px rgb(130, 139, 125), inset -1px -1px grey, inset 1px 1px #ff0000;
+        background: var(--window-bg);
+
+        button {
+            box-shadow: inset -1px -1px #282E22, inset 1px 1px rgb(130, 139, 125), inset -1px -1px grey, inset 1px 1px #ff0000;
+            background: var(--window-bg);
+        }
+    }
+}
+
+.overlay {
+    dialog {
+        box-shadow: inset -1px -1px #282E22, inset 1px 1px rgb(130, 139, 125), inset -1px -1px grey, inset 1px 1px #ff0000;
+        background: var(--window-bg);
+    }
+}

@@ -382,3 +382,24 @@ section.settings {
         }
     }
 }
+
+.list.mail {
+    a {
+        background: black;
+    }
+}
+
+.profile-grid.items {
+    .item {
+        button {
+            color: black;
+            background: var(--tertiary);
+        }
+    }
+}
+
+.overlay {
+    dialog {
+        background: black;
+    }
+}

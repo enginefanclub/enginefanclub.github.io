@@ -96,7 +96,7 @@ function renderSprite(spr) {
     if (ticks % animfreq == 0) spr.frame++;
     if (spr.frame > animLength - 1) spr.frame = 0;
 
-    spr.src.src = spritesheet
+    //spr.src.src = spritesheet
 
     ctx.drawImage(spr.src, SPRITE_SIZE * toRender, SPRITE_SIZE * spr.facing, SPRITE_SIZE, SPRITE_SIZE, spr.pos[0], spr.pos[1], SPRITE_SIZE, SPRITE_SIZE)
 }
@@ -251,45 +251,53 @@ canvas.addEventListener("mousemove", (event) => {
 canvas.addEventListener("mouseleave", (event) => {
     HOVERING = false
 })
+canvas.addEventListener("touchend", (e) => {
+    mousex = 0
+    mousey = 0
+    HOVERING = false
+    console.log("hi")
+})
 let cansend = true
 canvas.addEventListener("click", (event) => {
     sprites.map(sprite => {
-        if (sprite.hovered == 0) return;
-        if (!cansend) return;
-        try {
-            location.href = `/user/#${sprite.name}`
-            cansend = false
-            setTimeout(() => {
-                cansend = true
-            }, 100);
+        if (mousex >= sprite.pos[0] && mousex <= sprite.pos[0] + SPRITE_SIZE && mousey >= FLOOR_HEIGHT) {
+            if (sprite.hovered == 0) return;
+            if (!cansend) return;
+            try {
+                location.href = `/user/#${sprite.name}`
+                cansend = false
+                setTimeout(() => {
+                    cansend = true
+                }, 100);
 
-            if (sprite.name == "nefarkitti") {
+                if (sprite.name == "nefarkitti") {
 
-                if (localStorage.getItem("c") == null) {
+                    if (localStorage.getItem("c") == null) {
 
-                    axios({
-                        url: `https://engine.nefarkitti.dev/efc-backend/grant`,
-                        method: "POST",
-                        headers: {
-                            "authorization": localStorage.getItem("efc-usertoken")
-                        },
-                        data: {
-                            id: "clickneffi",
-                            type: "trophy",
-                            visited: "owwhydidyouclickmeidiot",
-                        },
-                        timeout: 5000
-                    }).then(res => {
-                        localStorage.setItem("c", true)
-                        console.log(res)
-                    })
+                        axios({
+                            url: `https://engine.nefarkitti.dev/efc-backend/grant`,
+                            method: "POST",
+                            headers: {
+                                "authorization": localStorage.getItem("efc-usertoken")
+                            },
+                            data: {
+                                id: "clickneffi",
+                                type: "trophy",
+                                visited: "owwhydidyouclickmeidiot",
+                            },
+                            timeout: 5000
+                        }).then(res => {
+                            localStorage.setItem("c", true)
+                            console.log(res)
+                        })
+
+                    }
 
                 }
 
+            } catch (e) {
+                console.log(`something failed idk have the sprite ${sprite.name}`)
             }
-
-        } catch (e) {
-            console.log(`something failed idk have the sprite ${sprite.name}`)
         }
     })
 })

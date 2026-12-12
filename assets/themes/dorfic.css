@@ -329,11 +329,13 @@ section.settings {
         .settings-tab {
             .categories {
                 border: 1px solid rgba(255, 128, 0, 1);
+
                 button {
                     border: 1px solid rgb(197, 128, 0);
                     box-shadow: none;
                 }
             }
+
             .profile-grid {
                 border: 1px solid rgba(255, 128, 0, 1);
             }
@@ -436,10 +438,12 @@ section.settings {
 
 .reactions {
     background: none;
+
     button {
         background: none;
         border: none;
         box-shadow: none;
+
         * {
             color: black;
         }
@@ -453,4 +457,53 @@ section.settings {
 .calendar tr th {
     background: linear-gradient(0deg, rgba(219, 110, 0, 1) 0%, rgba(255, 128, 0, 1) 56%, rgba(252, 165, 78, 1) 100%);
     color: white;
+}
+
+.list.mail {
+    a {
+        background: #db6e00;
+        background: linear-gradient(0deg, rgba(219, 110, 0, 1) 0%, rgba(255, 128, 0, 1) 56%, rgba(252, 165, 78, 1) 100%) !important;
+        border: 1px solid rgb(197, 128, 0);
+        box-shadow: inset 0px 0px 1px black;
+        border-radius: 5px;
+        box-sizing: border-box;
+        display: flex;
+
+        .mail-items {
+            >div {
+                >div {
+                    color: white;
+                }
+            }
+        }
+        * {
+            color: white;
+        }
+    }
+
+    a:nth-child(2n) {
+        background: #db6e00;
+        background: linear-gradient(0deg, rgba(219, 110, 0, 1) 0%, rgba(255, 128, 0, 1) 56%, rgba(252, 165, 78, 1) 100%) !important;
+    }
+}
+
+.profile-grid.items {
+    .item {
+        background: #db6e00;
+        background: linear-gradient(0deg, rgba(219, 110, 0, 1) 0%, rgba(255, 128, 0, 1) 56%, rgba(252, 165, 78, 1) 100%);
+        border: 1px solid rgb(197, 128, 0);
+        box-shadow: inset 0px 0px 1px black;
+        border-radius: 5px;
+        box-sizing: border-box;
+
+        button {
+            border-radius: 6px;
+            box-sizing: border-box;
+
+            background: #FAC069;
+            background: linear-gradient(0deg, rgba(250, 192, 105, 1) 0%, rgba(250, 192, 105, 1) 83%, rgba(255, 242, 222, 1) 100%);
+            box-shadow: inset 0px 0px 2px black;
+            color: black;
+        }
+    }
 }
