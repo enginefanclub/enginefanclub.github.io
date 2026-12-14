@@ -54,6 +54,15 @@
             <hr>
             <span>max of 1000</span><br>
             <span>every click, clicks in 1000 chance to reset</span>
+            <hr>
+            <span>leaderboard (not live, refresh)</span>
+            <table id="lb" border="1">
+                <tr>
+                    <th>id</th>
+                    <th>username</th>
+                    <th>number</th>
+                </tr>
+            </table>
         </div>
 
     </main>
@@ -62,6 +71,7 @@
 
         //const highest = document.getElementById("highest")
         const score = document.getElementById("score")
+        const lb = document.getElementById("lb")
 
         let apiURL = "https://engine.nefarkitti.dev/efc-backend"
         if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {
@@ -77,6 +87,19 @@
             timeout: 5000
         }).then(res => {
             score.innerText = `${res.data.number.buttonnum}`
+            res.data.leaderboard.forEach(entry=>{
+                
+                let newRow = document.createElement("tr")
+
+                Object.keys(entry).forEach(key=>{
+                    let newTd = document.createElement("td")
+                    newTd.innerText = entry[key]
+                    newRow.appendChild(newTd)
+                })
+
+                lb.appendChild(newRow)
+
+            })
         }).catch(e => {
             console.error(e);
             if (e.response && e.response.data) {
