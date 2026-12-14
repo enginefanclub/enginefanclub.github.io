@@ -198,7 +198,7 @@ async function init() {
             }
             if ("buttonnum" in userData) {
                 let spad = document.createElement("span")
-                spad.innerText = `highest button: ${userData.buttonnum}`
+                spad.innerText = `button number: ${userData.buttonnum}`
                 getel("trophy-container").prepend(spad)
             }
             //getel('trophy-count').innerText = `trophies (${hasTrophies}/${Object.keys(trophiesJSON).length})`
