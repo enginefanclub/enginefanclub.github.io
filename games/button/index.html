@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            background: black;
+        }
+
+        * {
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            color: white;
+        }
+
+        main {
+            width: 100vw;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .button-cont {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            button {
+                width: 100px;
+                height: 100px;
+                background: black;
+                border: 2px solid white;
+                border-radius: 100px;
+            }
+        }
+    </style>
+    <script src="/scripts/tools/modal.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+
+<body>
+    <main>
+
+        <div class="button-cont">
+            <!--<h1 id="highest">highest score: 0</h1>-->
+            <span id="score">0</span>
+            <hr>
+            <button onclick="clickbtn()">click me</button>
+            <hr>
+            <span>max of 1000</span><br>
+            <span>every click, clicks in 1000 chance to reset</span>
+        </div>
+
+    </main>
+
+    <script>
+
+        //const highest = document.getElementById("highest")
+        const score = document.getElementById("score")
+
+        let apiURL = "https://engine.nefarkitti.dev/efc-backend"
+        if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+            apiURL = "http://localhost:3000"
+        }
+
+        axios({
+            url: `${apiURL}/button`,
+            method: "GET",
+            headers: {
+                "authorization": localStorage.getItem("efc-usertoken")
+            },
+            timeout: 5000
+        }).then(res => {
+            score.innerText = `${res.data.number.buttonnum}`
+        }).catch(e => {
+            console.error(e);
+            if (e.response && e.response.data) {
+                alert(e.response.data);
+            } else if (e.response) {
+                alert(e.response);
+            }
+        })
+
+        let canClick = true
+
+        function clickbtn() {
+            canClick = false
+            axios({
+                url: `${apiURL}/button/click`,
+                method: "POST",
+                headers: {
+                    "authorization": localStorage.getItem("efc-usertoken")
+                },
+                timeout: 5000
+            }).then(res => {
+                console.log(res.data)
+                canClick = true
+                score.innerText = `${res.data.new}`
+            }).catch(e => {
+                console.error(e);
+                if (e.response && e.response.data) {
+                    alert(e.response.data);
+                } else if (e.response) {
+                    alert(e.response);
+                }
+            })
+        }
+
+    </script>
+</body>
+
+</html>
