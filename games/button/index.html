@@ -53,7 +53,7 @@
             <button onclick="clickbtn()">click me</button>
             <hr>
             <span>max of 1000</span><br>
-            <span>every click, clicks in 1000 chance to reset</span>
+            <span id="chance"></span>
             <hr>
             <span>leaderboard (not live, refresh)</span>
             <table id="lb" border="1">
@@ -72,6 +72,7 @@
         //const highest = document.getElementById("highest")
         const score = document.getElementById("score")
         const lb = document.getElementById("lb")
+        const chance = document.getElementById("chance")
 
         let apiURL = "https://engine.nefarkitti.dev/efc-backend"
         if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {
@@ -86,6 +87,7 @@
             },
             timeout: 5000
         }).then(res => {
+            chance.innerText = `${((res.data.number.buttonnum / 1000) * 100).toFixed(1)}% chance of resetting on click`
             score.innerText = `${res.data.number.buttonnum}`
             res.data.leaderboard.forEach(entry=>{
                 
@@ -124,6 +126,7 @@
                 console.log(res.data)
                 canClick = true
                 score.innerText = `${res.data.new}`
+                chance.innerText = `${((res.data.new / 1000) * 100).toFixed(1)}% chance of resetting on click`
             }).catch(e => {
                 console.error(e);
                 if (e.response && e.response.data) {
