@@ -1,6 +1,6 @@
 {
     "xmascalendarvoucher": {
         "name": "'26 Xmas Calendar Voucher",
-        "desc": "Claim the earliest missed Advent Calendar reward before today."
+        "desc": "Claim the earliest missed Advent Calendar reward before today. After the 25th of December, converts into 15 $CUR_BAUBLES instead."
     }
 }

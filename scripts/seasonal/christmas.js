@@ -41,6 +41,7 @@ let posting = false
 let deco = []
 
 let decor
+let UNSAVED = false
 
 class Vector2 {
     constructor(x, y) {
@@ -88,10 +89,11 @@ function draw_sprite(id, path, identifier = `${Date.now()}${getLetter()}`, loade
     deco.push(s)
 
     if (loaded) {
+        UNSAVED = true
         document.getElementById(`unsaved`).innerHTML = `<i class="fa-solid fa-circle-info"></i> You have unsaved changes!`
     }
 
-    update_used()
+    //update_used()
 
     draw()
 
@@ -212,6 +214,7 @@ function select_deco() {
         ) {
             DRAGGING = decoration
             DRAGEVENT = event
+            UNSAVED = true
             document.getElementById(`unsaved`).innerHTML = `<i class="fa-solid fa-circle-info"></i> You have unsaved changes!`
             return;
 
@@ -301,6 +304,7 @@ SAVE_TREE.onclick = function () {
         hideUIConnection()
         showModal(`Tree saved successfully!`)
         document.getElementById(`unsaved`).innerHTML = ``
+        UNSAVED = false
     }).catch(e => {
         hideUIConnection()
         if (e.response && e.response.data) {
@@ -327,7 +331,7 @@ TREE.addEventListener("touchmove", (event) => {
     //console.log(pos)
 })
 
-/*SUBMIT.onclick = function () {
+SUBMIT.onclick = function () {
 
     let mod
 
@@ -336,6 +340,11 @@ TREE.addEventListener("touchmove", (event) => {
     submitbtn.onclick = function () {
         if (mod) mod.remove();
         submit_your_tree()
+    }
+
+    if (UNSAVED) {
+        showModal(`Cannot submit tree, please save your tree first!`)
+        return;
     }
 
     mod = showModal(`
@@ -368,59 +377,6 @@ function submit_your_tree() {
             showModal(`<h2>(${e.status}) ${e.code}</h2>  ${e.response}`)
         }
     })
-
-}*/
-
-function update_used() {
-
-    return;
-
-    try {
-        let used = document.getElementById("used-grid")
-
-        used.innerHTML = ``
-
-        deco.map(de => {
-
-            if (de.id == "tree") return;
-            if (de.id == "bin") return;
-
-            let row = document.createElement("div")
-            row.classList.add("used-row")
-            row.id = `deco-${de.identifier}`
-
-            let icon = document.createElement("div")
-            icon.classList.add("used-icon")
-            icon.style.backgroundImage = `url('${de.src.src}')`
-
-            let actions = document.createElement("div")
-            actions.classList.add("used-actions")
-
-            let a_delete = document.createElement("button")
-            a_delete.innerText = `DELETE`
-
-            a_delete.onclick = function () {
-
-                let i = getDecoIndexByIdentifier(de.identifier)
-                let di = getDecoIndexByIdentifier(de.identifier) - 2
-
-                //removal api later
-
-            }
-
-            actions.appendChild(a_delete)
-
-
-            row.appendChild(icon)
-            row.appendChild(actions)
-
-            used.appendChild(row)
-
-        })
-
-    } catch (e) {
-        console.log(e)
-    }
 
 }
 
@@ -529,7 +485,7 @@ async function setup_dec() {
             }
         })
 
-        update_used()
+        //update_used()
 
     } catch (e) {
         console.error(e)

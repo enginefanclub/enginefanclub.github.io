@@ -26,7 +26,7 @@ async function init(params) {
     let getDate = new Date
 
     localStorage.setItem("efc-advent", getDate.getUTCDate())
-    
+
     if (presentt) {
         presentt.remove()
     }
@@ -83,6 +83,15 @@ async function init(params) {
                             </div>
                             `
                             break;
+                        case "banner":
+                            getElement.innerHTML += `
+                            <div class="reward" style="background-image:url('/assets/profile/banners/christmas/${item[0].id}.png');background-size:cover;"></div>
+                            <div class="baubles">
+                            <img src="/assets/site/seasonal/xmas/deco/red_decorated_bauble.png" alt="">
+                            <span>+${item[1]}</span>
+                            </div>
+                            `
+                            break;
                         default:
                             break;
                     }
@@ -112,6 +121,12 @@ async function init(params) {
                             rewardContent.innerHTML += `
                                 <div class="reward-preview" id="reward-preview"
                                 style="background-image: url('/assets/sprites/critters/${element[0].id}.png')"></div>
+                            `
+                            break;
+                        case "banner":
+                            rewardContent.innerHTML += `
+                                <div class="reward-preview" id="reward-preview"
+                                style="background-image: url('/assets/profile/banners/christmas/${element[0].id}.png');background-size:cover;background-position:center;"></div>
                             `
                             break;
                         default:

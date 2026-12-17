@@ -29,6 +29,14 @@
         "default": true,
         "category": "game"
     },
+
+    "26xmaspresent18": {
+        "name": "TBD",
+        "col": "IMAGE",
+        "default": false,
+        "category": "christmas"
+    },
+
     "black": {
         "name": "Black",
         "col": "#000000",

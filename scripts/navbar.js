@@ -37,4 +37,6 @@ if (getDate.getUTCDate() > getAdvent) {
 
     tab.appendChild(present)
 
+    tab.innerHTML += `<i class="new">NEW</i>`
+
 }

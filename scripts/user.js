@@ -143,11 +143,13 @@ async function init() {
             getel('profile-banner').style.backgroundColor = userData.badgeColor;
             if (userData.candies >= 1) {
                 getel("show-currency").style.display = ""
-                getel("currency-container").innerHTML += `<div><img src="/assets/site/seasonal/halloween/candy_red.png" alt="">${userData.candies}</div>`
+                getel("currency-container").innerHTML += `<div id="user-candies"> $CUR_CANDIES ${userData.candies}</div>`
+                keywordConvert(getel("user-candies"), 5)
             }
             if (userData.baubles >= 1) {
                 getel("show-currency").style.display = ""
-                getel("currency-container").innerHTML += `<div><img src="/assets/site/seasonal/xmas/deco/red_decorated_bauble.png" alt="">${userData.baubles}</div>`
+                getel("currency-container").innerHTML += `<div id="user-baubles"> $CUR_BAUBLES ${userData.baubles}</div>`
+                keywordConvert(getel("user-baubles"), 5)
             }
 
             //TROPHY SETUP
@@ -621,8 +623,9 @@ async function init() {
             if (userData.items.length >= 1) {
                 getel("items-tab-btn").innerText = `items (${userData.items.length})`
             }
+            let itemindex = 0
             userData.items.forEach(item => {
-
+                itemindex++
                 if (registeredItems.includes(item)) {
                     let getEle = document.getElementById(`${item}-count`)
                     getEle.setAttribute("data-count", parseInt(getEle.getAttribute("data-count")) + 1)
@@ -653,6 +656,8 @@ async function init() {
 
                 document.getElementById(`${item}-title`).innerText = itemJSON[item].name
                 document.getElementById(`${item}-desc`).innerText = itemJSON[item].desc
+
+                keywordConvert(document.getElementById(`${item}-desc`))
 
             })
             // INVENTORY ITEMS
