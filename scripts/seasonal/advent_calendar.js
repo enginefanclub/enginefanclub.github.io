@@ -22,6 +22,15 @@ async function init(params) {
         i++
     })
 
+    let presentt = document.getElementById("xmas-present")
+    let getDate = new Date
+
+    localStorage.setItem("efc-advent", getDate.getUTCDate())
+    
+    if (presentt) {
+        presentt.remove()
+    }
+
     showUIConnection()
     axios.get(`${apiURL}/servertime`).then(res => {
         let getServerTime = res.data
