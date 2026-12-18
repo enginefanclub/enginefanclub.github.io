@@ -36,6 +36,12 @@
         "default": false,
         "category": "christmas"
     },
+    "26xmaspresent19": {
+        "name": "TBD",
+        "col": "IMAGE",
+        "default": false,
+        "category": "christmas"
+    },
 
     "black": {
         "name": "Black",
