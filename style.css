@@ -2069,9 +2069,14 @@ section.info {
     }
 }
 
-.keyword-icon {
-    display: inline;
+.keyword {
+    text-decoration: underline;
     vertical-align: center;
+
+    .keyword-icon {
+        display: inline;
+        vertical-align: center;
+    }
 }
 
 .new {

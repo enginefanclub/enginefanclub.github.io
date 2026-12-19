@@ -657,7 +657,7 @@ async function init() {
                 document.getElementById(`${item}-title`).innerText = itemJSON[item].name
                 document.getElementById(`${item}-desc`).innerText = itemJSON[item].desc
 
-                keywordConvert(document.getElementById(`${item}-desc`))
+                keywordConvert(document.getElementById(`${item}-desc`), 0, true)
 
             })
             // INVENTORY ITEMS
@@ -716,7 +716,7 @@ function useitem(id) {
         </div>
         `, [useBTN])
 
-    keywordConvert(getel(`item-modal-desc-${useditem}`))
+    keywordConvert(getel(`item-modal-desc-${useditem}`), 0, true)
 
     useBTN.onclick = function () {
         showUIConnection()

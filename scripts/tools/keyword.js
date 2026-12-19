@@ -12,7 +12,7 @@ const Keywords = {
 
 const KeywordsArray = Object.keys(Keywords)
 
-function keywordConvert(HTMLElement, addSize=0) {
+function keywordConvert(HTMLElement, addSize=0, showWord = false) {
 
     let getText = HTMLElement.innerText
 
@@ -38,8 +38,14 @@ function keywordConvert(HTMLElement, addSize=0) {
         }
 
         let getKeyword = Keywords[kw.word]
+        let a = ""
+        if (showWord) {
+            a = getKeyword.name
+        }
 
-        getSplit[kw.index] = `<img title="${getKeyword.name}" alt="${getKeyword.name}" class="keyword-icon" src="${getKeyword.icon_path}" style="width:${getFontSize + addSize}px;">`
+        getSplit[kw.index] = `
+        <span class="keyword">
+        <img title="${getKeyword.name}" alt="${getKeyword.name}" class="keyword-icon" src="${getKeyword.icon_path}" style="width:${getFontSize + addSize}px;">${a}</span>`
     })
 
     HTMLElement.innerHTML = getSplit.join(" ") // fix weird spacing later
