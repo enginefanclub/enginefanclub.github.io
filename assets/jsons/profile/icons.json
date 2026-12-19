@@ -94,6 +94,11 @@
         "default": true,
         "category": "default"
     },
+    "3denajpleb": {
+        "name": "Overly Realistic Enaj",
+        "default": true,
+        "category": "default"
+    },
     "1nning": {
         "name": "1nning",
         "pos": [
