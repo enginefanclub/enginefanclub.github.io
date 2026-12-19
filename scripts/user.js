@@ -698,7 +698,9 @@ async function init() {
     }
 }
 
+let useditem = 0
 function useitem(id) {
+    useditem++
     let getItem = itemJSON[id]
 
     let useBTN = document.createElement("button")
@@ -709,10 +711,12 @@ function useitem(id) {
         <img src="/assets/items/${id}.png">
         <div style="display:flex;flex-direction:column;">
         <h3>${getItem.name}</h3>
-        <p>${getItem.desc}</p>
+        <p id="item-modal-desc-${useditem}">${getItem.desc}</p>
         </div>
         </div>
         `, [useBTN])
+
+    keywordConvert(getel(`item-modal-desc-${useditem}`))
 
     useBTN.onclick = function () {
         showUIConnection()
