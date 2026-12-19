@@ -102,6 +102,9 @@
     "lizard": {
         "name": "Lizard",
         "category": "exclusive",
+        "alts": [
+            "red"
+        ],
         "default": false,
         "idle": [0],
         "walk": [0]
