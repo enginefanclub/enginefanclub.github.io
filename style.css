@@ -36,6 +36,12 @@
     src: url('/assets/fonts/OpenDyslexic-Regular.otf');
     /* url of the font */
 }
+@font-face {
+    font-family: Papyrus;
+    /* set name */
+    src: url('/assets/fonts/papyrus.ttf');
+    /* url of the font */
+}
 
 * {
     color: var(--font-colour);

@@ -13,6 +13,9 @@ function playSoundEffect(url, t = 0, looped = false) {
         if (t>=1) dura = t;
         setTimeout(() => {
             sound.remove()
+            if (looped) {
+                playSoundEffect(url, t, looped)
+            }
         }, dura);
     };
 

@@ -129,20 +129,21 @@ async function init() {
                 userData.items = JSON.parse(userData.items)
             }
 
-            if ([0].includes(userData.user_id)) {
+            if ([14].includes(userData.user_id)) {
                 let bees = document.createElement("div")
                 bees.style.zIndex = 99999999999
-                bees.style.position = "absolute"
+                bees.style.position = "fixed"
                 bees.style.width = "100vw"
                 bees.style.height = "100dvh"
                 bees.style.backgroundImage = "url('/assets/site/bees.gif')"
                 bees.style.backgroundSize = "cover"
+                bees.style.pointerEvents = "none"
+                bees.style.userSelect = "none"
+                bees.style.filter = "opacity(50%)"
 
                 document.body.prepend(bees)
 
                 playSoundEffect("/assets/sounds/buzz.mp3", 0, true)
-
-                return;
             }
 
             load_status("")

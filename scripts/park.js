@@ -70,6 +70,18 @@ function getSpriteGoal() {
     return goal
 }
 
+function getCritterByID(id) {
+    let found = false
+    for (let i = 0; i < sprites.length; i++) {
+        const spr = sprites[i];
+        if (spr.id == id) {
+            found = spr
+            break;
+        }
+    }
+    return found;
+}
+
 function renderSprite(spr) {
     let sprstate = ""
     let splitSprId = spr.id.split("+")
@@ -205,6 +217,11 @@ function tick() {
                 sprite.goal = 0
                 sprite.move = Math.floor(500 * Math.random()) + 100
                 sprite.state = "idle"
+            }
+            if (getCritterByID("lake_deity") && sprite.id != "lake_deity") {
+                console.log("moving to bunny")
+                sprite.goal = getCritterByID("lake_deity").pos[0]
+                sprite.state = "walk"
             }
         } else {
             if (sprite.state == "idle") {
