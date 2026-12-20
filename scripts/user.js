@@ -158,15 +158,23 @@ async function init() {
             getel("joined").innerText = moment(userData.joined).format("DD/MM/YYYY");
             getel("lastOnline").innerText = moment(userData.lastOnline).fromNow();
             getel('profile-banner').style.backgroundColor = userData.badgeColor;
-            if (userData.candies >= 1) {
-                getel("show-currency").style.display = ""
-                getel("currency-container").innerHTML += `<div id="user-candies"> $CUR_CANDIES ${userData.candies}</div>`
-                keywordConvert(getel("user-candies"), 5)
-            }
-            if (userData.baubles >= 1) {
-                getel("show-currency").style.display = ""
-                getel("currency-container").innerHTML += `<div id="user-baubles"> $CUR_BAUBLES ${userData.baubles}</div>`
-                keywordConvert(getel("user-baubles"), 5)
+            getel("currency-container").innerHTML += `<div id="user-balance"> $CUR_BAL ${userData.balance || 0}</div>`
+            getel("currency-container").innerHTML += `<div id="user-candies"> $CUR_CANDIES ${userData.candies}</div>`
+            getel("currency-container").innerHTML += `<div id="user-baubles"> $CUR_BAUBLES ${userData.baubles}</div>`
+            keywordConvert(getel("user-balance"), 5)
+            keywordConvert(getel("user-candies"), 5)
+            keywordConvert(getel("user-baubles"), 5)
+
+            if (!checkingOtherUser && true == false) {
+                getel("currency-container").innerHTML += `<button id="exchange-currency"><i class="fa-solid fa-money-bill-transfer"></i></button>`
+
+                getel("exchange-currency").onclick = function () {
+
+                    let transferModal = showModal(`
+                        <h1>Transfer Currency</h1>
+                        `)
+
+                }
             }
 
             //TROPHY SETUP

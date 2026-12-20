@@ -7,6 +7,10 @@ const Keywords = {
     CUR_CANDIES: {
         name: "Candies",
         icon_path: "/assets/site/seasonal/halloween/candy_red.png"
+    },
+    CUR_BAL: {
+        name: "Caps",
+        icon_path: "/assets/site/caps.png"
     }
 }
 

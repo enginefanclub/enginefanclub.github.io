@@ -1441,8 +1441,8 @@ span.extra {
 }
 
 #currency-container {
-    display: flex;
-
+    display: inline-flex;
+    gap: 2px;
     div {
         display: flex;
         justify-content: center;
