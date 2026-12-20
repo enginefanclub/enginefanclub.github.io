@@ -129,7 +129,7 @@ async function init() {
                 userData.items = JSON.parse(userData.items)
             }
 
-            if ([14].includes(userData.user_id)) {
+            if ([0].includes(userData.user_id)) {
                 let bees = document.createElement("div")
                 bees.style.zIndex = 99999999999
                 bees.style.position = "absolute"
@@ -159,17 +159,19 @@ async function init() {
                 return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
             }
 
-            let accountAge = Date.now() - userData.joined
-            accountValue += Math.round(accountAge / 1000000)
-            accountValue += (20 - userData.username.length) * 1000
-            accountValue += userData.buttonnum * 1000
-            accountValue += userData.badges.length * 10000
-            accountValue += userData.banners.length * 1000
-            accountValue += userData.exclusive_icons.length * 10000
-            accountValue += userData.critters.length * 10000
-            accountValue += userData.trophies.length * 1000
-            accountValue += userData.candies * 100
-            accountValue += userData.user_id
+            if (!checkingOtherUser) {
+                let accountAge = Date.now() - userData.joined
+                accountValue += Math.round(accountAge / 1000000)
+                accountValue += (20 - userData.username.length) * 1000
+                accountValue += userData.buttonnum * 1000
+                accountValue += userData.badges.length * 10000
+                accountValue += userData.banners.length * 1000
+                accountValue += userData.exclusive_icons.length * 10000
+                accountValue += userData.critters.length * 10000
+                accountValue += userData.trophies.length * 1000
+                accountValue += userData.candies * 100
+                accountValue += userData.user_id
+            }
 
             document.title = userData.username + " - Engine Fan Club"
             getel("username").innerText = userData.username;
