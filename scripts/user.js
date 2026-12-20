@@ -141,6 +141,8 @@ async function init() {
 
                 document.body.prepend(bees)
 
+                playSoundEffect("/assets/sounds/buzz.mp3", 0, true)
+
                 return;
 
             }

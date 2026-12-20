@@ -1,8 +1,10 @@
-function playSoundEffect(url, t = 0) {
+function playSoundEffect(url, t = 0, looped = false) {
 
     let sound = document.createElement("audio")
     sound.src = url
     sound.setAttribute("playsinline", "")
+    sound.setAttribute("autoplay", "autoplay")
+    sound.loop = looped
     document.body.appendChild(sound)
 
     sound.onloadedmetadata = function () {
