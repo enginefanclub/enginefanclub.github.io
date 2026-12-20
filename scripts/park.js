@@ -219,7 +219,6 @@ function tick() {
                 sprite.state = "idle"
             }
             if (getCritterByID("lake_deity") && sprite.id != "lake_deity") {
-                console.log("moving to bunny")
                 sprite.goal = getCritterByID("lake_deity").pos[0]
                 sprite.state = "walk"
             }
