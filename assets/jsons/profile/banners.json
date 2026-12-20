@@ -31,19 +31,31 @@
     },
 
     "26xmaspresent18": {
-        "name": "TBD",
+        "name": "Present Christmas",
         "col": "IMAGE",
         "default": false,
         "category": "christmas"
     },
     "26xmaspresent19": {
-        "name": "TBD",
+        "name": "Warm Company",
         "col": "IMAGE",
         "default": false,
         "category": "christmas"
     },
     "26xmaspresent20": {
         "name": "TBD",
+        "col": "SODACORP™ Approved Festivities",
+        "default": false,
+        "category": "christmas"
+    },
+    "26xmaspresent21": {
+        "name": "Merry Rush Orders",
+        "col": "IMAGE",
+        "default": false,
+        "category": "christmas"
+    },
+    "26xmaspresent22": {
+        "name": "Yuletide Misplay",
         "col": "IMAGE",
         "default": false,
         "category": "christmas"
