@@ -43,8 +43,8 @@
         "category": "christmas"
     },
     "26xmaspresent20": {
-        "name": "TBD",
-        "col": "SODACORP™ Approved Festivities",
+        "name": "SODACORP™ Approved Festivities",
+        "col": "IMAGE",
         "default": false,
         "category": "christmas"
     },

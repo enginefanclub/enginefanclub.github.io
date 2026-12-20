@@ -129,8 +129,7 @@ async function init() {
                 userData.items = JSON.parse(userData.items)
             }
 
-            if (userData.user_id == 14) {
-
+            if ([14].includes(userData.user_id)) {
                 let bees = document.createElement("div")
                 bees.style.zIndex = 99999999999
                 bees.style.position = "absolute"
@@ -144,7 +143,6 @@ async function init() {
                 playSoundEffect("/assets/sounds/buzz.mp3", 0, true)
 
                 return;
-
             }
 
             load_status("")
