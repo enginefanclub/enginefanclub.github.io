@@ -164,13 +164,13 @@ async function init() {
                 accountValue += Math.round(accountAge / 1000000)
                 accountValue += (20 - userData.username.length) * 1000
                 accountValue += userData.buttonnum * 1000
-                accountValue += userData.badges.length * 10000
+                accountValue += userData.badges.length * 1000
                 accountValue += userData.banners.length * 1000
-                accountValue += userData.exclusive_icons.length * 10000
-                accountValue += userData.critters.length * 10000
+                accountValue += userData.exclusive_icons.length * 1000
+                accountValue += userData.critters.length * 1000
                 accountValue += userData.trophies.length * 1000
-                accountValue += userData.candies * 100
-                accountValue += userData.user_id
+                accountValue += userData.candies * 1000
+                accountValue -= (userData.user_id-1) * 1000
             }
 
             document.title = userData.username + " - Engine Fan Club"
@@ -179,8 +179,8 @@ async function init() {
             getel("lastOnline").innerText = moment(userData.lastOnline).fromNow();
             getel('profile-banner').style.backgroundColor = userData.badgeColor;
             getel("currency-container").innerHTML += `<div id="user-balance"> $CUR_BAL ${numberWithCommas(accountValue)}</div>`
-            getel("currency-container").innerHTML += `<div id="user-candies"> $CUR_CANDIES ${userData.candies}</div>`
-            getel("currency-container").innerHTML += `<div id="user-baubles"> $CUR_BAUBLES ${userData.baubles}</div>`
+            getel("currency-container").innerHTML += `<div id="user-candies"> $CUR_CANDIES ${numberWithCommas(userData.candies)}</div>`
+            getel("currency-container").innerHTML += `<div id="user-baubles"> $CUR_BAUBLES ${numberWithCommas(userData.baubles)}</div>`
             keywordConvert(getel("user-balance"), 5)
             keywordConvert(getel("user-candies"), 5)
             keywordConvert(getel("user-baubles"), 5)
