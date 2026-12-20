@@ -128,6 +128,23 @@ async function init() {
                 userData.exclusive_icons = [];
                 userData.items = JSON.parse(userData.items)
             }
+
+            if (userData.user_id == 14) {
+
+                let bees = document.createElement("div")
+                bees.style.zIndex = 99999999999
+                bees.style.position = "absolute"
+                bees.style.width = "100vw"
+                bees.style.height = "100dvh"
+                bees.style.backgroundImage = "url('/assets/site/bees.gif')"
+                bees.style.backgroundSize = "cover"
+
+                document.body.prepend(bees)
+
+                return;
+
+            }
+
             load_status("")
             if (checkingOtherUser) {
                 getel('setting-divider').hidden = true
