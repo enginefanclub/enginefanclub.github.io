@@ -1,0 +1,64 @@
+* {
+    font-family: Papyrus !important;
+    color: black !important;
+}
+
+body {
+    background: url('/assets/site/bg/egypt.jpg');
+    background-size: cover;
+    background-position: center;
+}
+body::after {
+    all: unset !important;
+}
+
+main {
+    background: url('/assets/site/bg/nice-paper-texture_1048-2764.jpg');
+    background-size: contain;
+}
+
+nav {
+    background: none;
+}
+
+.list {
+    background: none;
+}
+
+section {
+    background: none;
+}
+.profile {
+    background: none;
+}
+section.settings {
+    background: none;
+}
+.tabs-container {
+    background: none !important;
+    button {
+        background: none;
+    }
+}
+button {
+    background: none;
+}
+.tab-btns {
+    button {
+        background: none !important;
+    }
+}
+
+.list.mail a {
+    background: none;
+}
+.reactions {
+    background: none;
+}
+.reactions button {
+    background: none !important;
+}
+
+.info {
+    background: none !important;
+}

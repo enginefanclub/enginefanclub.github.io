@@ -41,6 +41,17 @@ function applyTheme(theme, type = null) {
         document.head.appendChild(element);
         console.log(`applied custom theme ${theme}`)
 
+        if (theme == "parchment") {
+
+            let element = document.createElement('script');
+            element.setAttribute('src', `/scripts/tools/sound.js`);
+            document.head.appendChild(element);
+            setTimeout(() => {
+                playSoundEffect("/assets/sounds/egypt.mp3", 0, true)
+            }, 500);
+
+        }
+
     }
 
 }
