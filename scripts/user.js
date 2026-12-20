@@ -153,12 +153,30 @@ async function init() {
             }
             hideUIConnection()
 
+            let accountValue = 0
+
+            function numberWithCommas(x) {
+                return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            }
+
+            let accountAge = Date.now() - userData.joined
+            accountValue += Math.round(accountAge / 1000000)
+            accountValue += (20 - userData.username.length) * 1000
+            accountValue += userData.buttonnum * 1000
+            accountValue += userData.badges.length * 10000
+            accountValue += userData.banners.length * 1000
+            accountValue += userData.exclusive_icons.length * 10000
+            accountValue += userData.critters.length * 10000
+            accountValue += userData.trophies.length * 1000
+            accountValue += userData.candies * 100
+            accountValue += userData.user_id
+
             document.title = userData.username + " - Engine Fan Club"
             getel("username").innerText = userData.username;
             getel("joined").innerText = moment(userData.joined).format("DD/MM/YYYY");
             getel("lastOnline").innerText = moment(userData.lastOnline).fromNow();
             getel('profile-banner').style.backgroundColor = userData.badgeColor;
-            getel("currency-container").innerHTML += `<div id="user-balance"> $CUR_BAL ${userData.balance || 0}</div>`
+            getel("currency-container").innerHTML += `<div id="user-balance"> $CUR_BAL ${numberWithCommas(accountValue)}</div>`
             getel("currency-container").innerHTML += `<div id="user-candies"> $CUR_CANDIES ${userData.candies}</div>`
             getel("currency-container").innerHTML += `<div id="user-baubles"> $CUR_BAUBLES ${userData.baubles}</div>`
             keywordConvert(getel("user-balance"), 5)
