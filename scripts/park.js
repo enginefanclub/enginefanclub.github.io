@@ -18,6 +18,8 @@ let canHover = true
 
 let maxCrittersDisplayed = 40
 
+let Locusts = 0
+
 let totalSpriteCount = 0
 function addSprite(id, isself = false, identifier = "", username = "") {
     totalSpriteCount++
@@ -59,6 +61,7 @@ function addSprite(id, isself = false, identifier = "", username = "") {
         bees.style.backgroundSize = "cover"
 
         document.getElementById("canvas-container").appendChild(bees)
+        Locusts = 1000
 
     }
 }
@@ -75,6 +78,7 @@ function removeSprite(identifier) {
             if (sprite.id == "lake_deity") {
                 if (document.getElementById("lake-bees")) {
                     document.getElementById("lake-bees").remove()
+                    Locusts = 0
                 }
             }
             sprite.src.remove()
@@ -186,7 +190,7 @@ function draw() {
 
     })
 
-    let thing = `${sprites.length} user${sprites.length != 1 ? "s" : ""} connected | ${spectators.length} spectator${spectators.length != 1 ? "s" : ""} connected`
+    let thing = `${sprites.length} user${sprites.length != 1 ? "s" : ""} connected | ${spectators.length + Locusts} spectator${spectators.length != 1 ? "s" : ""} connected`
 
     ctx.textAlign = "left"
     ctx.strokeStyle = "black"
