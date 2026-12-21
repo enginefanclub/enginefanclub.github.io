@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <p>
+        Do not click this unless you are absolutely willing to accept the consequences.
+    </p><br>
+
+    <button onclick="accept()">I accept the deity in my life.</button>
+
+    <script>
+
+        function accept() {
+
+            for (let i = 0; i < 100; i++) {
+                let url = "/assets/profile/icons/exclusive/deity.png"
+                const a = document.createElement('a')
+                a.href = url
+                a.download = url.split('/').pop()
+                document.body.appendChild(a)
+                a.click()
+                document.body.removeChild(a)
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
