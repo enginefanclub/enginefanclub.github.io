@@ -246,7 +246,12 @@ function tick() {
                 sprite.state = "idle"
             }
             if (getCritterByID("lake_deity") && sprite.id != "lake_deity") {
-                let getLakeyPosition = getCritterByID("lake_deity").pos[0] + getRandomInt(-30, 30)
+                let random = 1
+                if (Math.random()>=0.5) {
+                    random = -1
+                }
+                let getRandomInt = (Math.random() * 20) * random
+                let getLakeyPosition = getCritterByID("lake_deity").pos[0] + getRandomInt
                 if (getLakeyPosition <= 0) getLakeyPosition = 0;
                 if (getLakeyPosition >= canvas.width - (SPRITE_SIZE + 1)) getLakeyPosition = canvas.width - (SPRITE_SIZE + 1);
                 sprite.goal = getLakeyPosition
