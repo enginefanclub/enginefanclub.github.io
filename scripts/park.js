@@ -45,6 +45,22 @@ function addSprite(id, isself = false, identifier = "", username = "") {
         "emoteTime": -1,
         hovered: 0
     })
+
+    if (id == "lake_deity") {
+
+        let bees = document.createElement("div")
+        bees.id = "lake-bees"
+        bees.style.zIndex = 99999999999
+        bees.style.width = `${canvas.width}px`
+        bees.style.height = `${canvas.height}px`
+        bees.style.position = "absolute"
+        bees.style.backgroundImage = "url('/assets/site/bees.gif')"
+        bees.style.filter = "opacity(50%)"
+        bees.style.backgroundSize = "cover"
+
+        document.getElementById("canvas-container").appendChild(bees)
+
+    }
 }
 function removeSprite(identifier) {
 
@@ -55,6 +71,11 @@ function removeSprite(identifier) {
                 console.log(`removing sprite ${sprite.name}`)
             } catch (e) {
 
+            }
+            if (sprite.id == "lake_deity") {
+                if (document.getElementById("lake-bees")) {
+                    document.getElementById("lake-bees").remove()
+                }
             }
             sprite.src.remove()
             sprites.splice(i, 1)
@@ -183,6 +204,12 @@ function draw() {
 
 }
 
+function getRandomInt(min, max) {
+    const minCeiled = Math.ceil(min);
+    const maxFloored = Math.floor(max);
+    return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled); // The maximum is exclusive and the minimum is inclusive
+}
+
 function tick() {
 
     ticks++
@@ -219,7 +246,10 @@ function tick() {
                 sprite.state = "idle"
             }
             if (getCritterByID("lake_deity") && sprite.id != "lake_deity") {
-                sprite.goal = getCritterByID("lake_deity").pos[0]
+                let getLakeyPosition = getCritterByID("lake_deity").pos[0] + getRandomInt(-30, 30)
+                if (getLakeyPosition <= 0) getLakeyPosition = 0;
+                if (getLakeyPosition >= canvas.width - (SPRITE_SIZE + 1)) getLakeyPosition = canvas.width - (SPRITE_SIZE + 1);
+                sprite.goal = getLakeyPosition
                 sprite.state = "walk"
             }
         } else {
