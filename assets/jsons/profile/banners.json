@@ -34,31 +34,57 @@
         "name": "Present Christmas",
         "col": "IMAGE",
         "default": false,
-        "category": "christmas"
+        "category": "christmas",
+        "price": 75
     },
     "26xmaspresent19": {
         "name": "Warm Company",
         "col": "IMAGE",
         "default": false,
-        "category": "christmas"
+        "category": "christmas",
+        "price": 75
     },
     "26xmaspresent20": {
         "name": "SODACORP™ Approved Festivities",
         "col": "IMAGE",
         "default": false,
-        "category": "christmas"
+        "category": "christmas",
+        "price": 75
     },
     "26xmaspresent21": {
         "name": "Merry Rush Orders",
         "col": "IMAGE",
         "default": false,
-        "category": "christmas"
+        "category": "christmas",
+        "price": 75
     },
     "26xmaspresent22": {
         "name": "Yuletide Misplay",
         "col": "IMAGE",
         "default": false,
-        "category": "christmas"
+        "category": "christmas",
+        "price": 75
+    },
+    "26xmaspresent23": {
+        "name": "TBD",
+        "col": "IMAGE",
+        "default": false,
+        "category": "christmas",
+        "price": 75
+    },
+    "26xmaspresent24": {
+        "name": "Son Jollygrounds",
+        "col": "IMAGE",
+        "default": false,
+        "category": "christmas",
+        "price": 75
+    },
+    "26xmaspresent25": {
+        "name": "An E.F.C. Christmas",
+        "col": "IMAGE",
+        "default": false,
+        "category": "christmas",
+        "price": 100
     },
 
     "black": {

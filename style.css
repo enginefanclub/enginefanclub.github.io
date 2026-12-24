@@ -36,6 +36,7 @@
     src: url('/assets/fonts/OpenDyslexic-Regular.otf');
     /* url of the font */
 }
+
 @font-face {
     font-family: Papyrus;
     /* set name */
@@ -1450,6 +1451,7 @@ span.extra {
 #currency-container {
     display: inline-flex;
     gap: 2px;
+
     div {
         display: flex;
         justify-content: center;
@@ -2095,6 +2097,69 @@ section.info {
     text-shadow: 0px 0px 2px black;
 }
 
+.magasine-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    height: 600px;
+
+    .magasine {
+
+        width: 100%;
+        height: 600px;
+        background: red;
+        box-sizing: border-box;
+        margin: 0px 20px;
+        background: url('/assets/site/bg/festive-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        border: 1px solid var(--border-colour);
+        overflow: hidden;
+        overflow-y: scroll;
+
+        .magasine-item {
+            width: 100%;
+            height: 100px;
+            background: rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: row;
+            gap: 5px;
+
+            .item-icon {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                box-sizing: border-box;
+
+                .actual-item-icon {
+                    height: 90%;
+                    width: auto;
+                    aspect-ratio: auto 1/1;
+                    background: url('/assets/profile/icons/default/user.png');
+                    background-size: cover;
+                    border: 1px solid var(--border-colour);
+                    padding: 5px;
+                    background-color: white;
+                    background-position: center;
+                    background-repeat: no-repeat;
+                }
+            }
+
+            .item-info {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+
+                >* {
+                    display: block;
+                    width: 100%;
+                }
+            }
+        }
+
+    }
+}
+
 @keyframes reward-shine-spin {
     0% {
         transform: rotate(0deg);
@@ -2205,6 +2270,19 @@ section.info {
             min-width: 100%;
         }
     }
+
+    .asidelist {
+        flex-direction: column;
+
+        .wip {
+            width: 100%;
+            max-width: 100%;
+            img {
+                max-height: 200px;
+                object-fit: contain;
+            }
+        }
+    }
 }
 
 .main-profile {
@@ -2253,15 +2331,6 @@ section.info {
 
     .games.gallery a {
         max-width: 100% !important;
-    }
-
-    .asidelist {
-        flex-direction: column;
-
-        .wip {
-            width: 100%;
-            max-width: 100%;
-        }
     }
 
 }

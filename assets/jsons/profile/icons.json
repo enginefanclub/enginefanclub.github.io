@@ -372,49 +372,49 @@
     "26xmaspresent1": {
         "name": "Christmas Time Flamingo",
         "default": false,
-        "price": 200,
+        "price": 20,
         "category": "christmas"
     },
     "26xmaspresent2": {
         "name": "Jolly Dexter",
         "default": false,
-        "price": 200,
+        "price": 20,
         "category": "christmas"
     },
     "26xmaspresent3": {
         "name": "Merry Hoppermas",
         "default": false,
-        "price": 200,
+        "price": 20,
         "category": "christmas"
     },
     "26xmaspresent4": {
         "name": "Christmas Sonicle",
         "default": false,
-        "price": 200,
+        "price": 20,
         "category": "christmas"
     },
     "26xmaspresent5": {
         "name": "Santa Jane",
         "default": false,
-        "price": 200,
+        "price": 20,
         "category": "christmas"
     },
     "26xmaspresent6": {
         "name": "Yuletide Warmth",
         "default": false,
-        "price": 200,
+        "price": 20,
         "category": "christmas"
     },
     "26xmaspresent7": {
         "name": "Lucia Christmas",
         "default": false,
-        "price": 200,
+        "price": 20,
         "category": "christmas"
     },
     "26xmaspresent8": {
         "name": "Ratt's Family Christmas",
         "default": false,
-        "price": 200,
+        "price": 20,
         "category": "christmas"
     }
 }

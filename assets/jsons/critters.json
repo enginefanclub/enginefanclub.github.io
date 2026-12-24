@@ -163,7 +163,7 @@
     "26xmaspresent9": {
         "name": "TBD",
         "category": "christmas",
-        "price": 50,
+        "price": 30,
         "default": false,
         "idle": [0, 1],
         "walk": [2,3,4,5]
@@ -171,7 +171,7 @@
     "26xmaspresent10": {
         "name": "TBD",
         "category": "christmas",
-        "price": 50,
+        "price": 30,
         "default": false,
         "idle": [0, 1],
         "walk": [2,3,4,5]
@@ -179,7 +179,7 @@
     "26xmaspresent11": {
         "name": "TBD",
         "category": "christmas",
-        "price": 50,
+        "price": 30,
         "default": false,
         "idle": [0, 1],
         "walk": [2,3,4,5]
@@ -187,7 +187,7 @@
     "26xmaspresent12": {
         "name": "TBD",
         "category": "christmas",
-        "price": 50,
+        "price": 30,
         "default": false,
         "idle": [0, 1],
         "walk": [2,3,4,5]
@@ -195,7 +195,7 @@
     "26xmaspresent13": {
         "name": "TBD",
         "category": "christmas",
-        "price": 50,
+        "price": 30,
         "default": false,
         "idle": [0, 1],
         "walk": [2,3,4,5]
@@ -203,7 +203,7 @@
     "26xmaspresent14": {
         "name": "TBD",
         "category": "christmas",
-        "price": 50,
+        "price": 30,
         "default": false,
         "idle": [0, 1],
         "walk": [2,3,4,5]
@@ -211,7 +211,7 @@
     "26xmaspresent15": {
         "name": "TBD",
         "category": "christmas",
-        "price": 50,
+        "price": 30,
         "default": false,
         "idle": [0, 1],
         "walk": [2,3,4,5]
@@ -219,7 +219,7 @@
     "26xmaspresent16": {
         "name": "TBD",
         "category": "christmas",
-        "price": 50,
+        "price": 30,
         "default": false,
         "idle": [0, 1],
         "walk": [2,3,4,5]
@@ -227,7 +227,7 @@
     "26xmaspresent17": {
         "name": "TBD",
         "category": "christmas",
-        "price": 50,
+        "price": 30,
         "default": false,
         "idle": [0, 1],
         "walk": [2,3,4,5]

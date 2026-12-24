@@ -3,14 +3,43 @@ if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {
     apiURL = "http://localhost:3000"
 }
 
-const CALENDAR = document.getElementById("calendar")
+let calendar
+
+/*const CALENDAR = document.getElementById("calendar")
+
+const MAGASINE = document.getElementById("magasine")
+
+function iwant(index) {
+
+    console.log(calendar[index])
+
+    let useBTN = document.createElement("button")
+    useBTN.innerText = `Use`
+
+    let usemodal = showModal(`
+        <div class="space-between" style="gap:5px;">
+        <img src="/assets/items/${id}.png">
+        <div style="display:flex;flex-direction:column;">
+        <h3>${getItem.name}</h3>
+        <p id="item-modal-desc-${useditem}">${getItem.desc}</p>
+        </div>
+        </div>
+        `, [useBTN])
+
+
+
+}*/
 
 async function init(params) {
     document.querySelectorAll("#reward").forEach(date => {
         date.innerHTML = ``
     })
 
-    let calendar = await axios.get("/assets/jsons/seasonal/advent_calendar.json")
+    const iconsResponse = await axios.get("/assets/jsons/profile/icons.json?v=2")
+    const crittersResponse = await axios.get("/assets/jsons/critters.json?v=2")
+    const bannersResponse = await axios.get("/assets/jsons/profile/banners.json")
+
+    calendar = await axios.get("/assets/jsons/seasonal/advent_calendar.json")
     calendar = calendar.data
 
     let i = 0
@@ -30,6 +59,52 @@ async function init(params) {
     if (presentt) {
         presentt.remove()
     }
+
+    /*MAGASINE.innerHTML = ``
+
+    let index = 0
+    calendar.forEach(item => {
+        let gifting = item[0]
+
+        MAGASINE.innerHTML += `
+        
+                    <div class="magasine-item">
+                        <div class="item-icon">
+                            <div class="actual-item-icon" id="icon-${index}"></div>
+                        </div>
+                        <div class="item-info">
+                            <h3 id="title-${index}"></h3>
+                            <button onclick="iwant(${index})">Wish</button>
+                        </div>
+                    </div>
+        `
+
+        let iconBGImg = ""
+        let itemTitle = ""
+
+        switch (gifting.type) {
+            case "icon":
+                iconBGImg = `/assets/profile/icons/christmas/${gifting.id}.png`
+                itemTitle = iconsResponse.data[gifting.id].name
+                break;
+            case "critter":
+                iconBGImg = `/assets/sprites/critters/${gifting.id}.png`
+                itemTitle = crittersResponse.data[gifting.id].name
+                break;
+            case "banner":
+                iconBGImg = `/assets/profile/banners/christmas/${gifting.id}.png`
+                itemTitle = bannersResponse.data[gifting.id].name
+                break;
+            default:
+                break;
+        }
+
+        document.getElementById(`icon-${index}`).style.backgroundImage = `url('${iconBGImg}')`
+        document.getElementById(`title-${index}`).innerText = itemTitle
+
+        index++
+
+    })*/
 
     showUIConnection()
     axios.get(`${apiURL}/servertime`).then(res => {
