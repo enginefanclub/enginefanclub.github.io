@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Jaro:opsz@6..72&display=swap');
+
+:root{
+
+    --font: "Jaro","Inconsolata", monospace;
+
+    --font-colour: rgb(229, 229, 229);
+    --logo-colour: invert(100%) sepia(5%) saturate(260%) hue-rotate(346deg) brightness(117%) contrast(80%);
+    --border-colour: linear-gradient(90deg ,#eb15d9,#4eec05);
+
+    --bg-dark: rgb(29, 29, 29);
+    --bg-light: rgb(26, 26, 26);
+
+    --main-dark: rgb(43, 43, 43);
+    --main-light: rgb(43, 43, 43);
+
+    --nav-colour-def: rgba(23, 23, 23, 1);
+    --nav-colour: linear-gradient(0deg, rgba(23, 23, 23, 1) 0%, rgba(23, 23, 23, 1) 43%, rgb(17, 17, 17) 76%, rgba(23, 23, 23, 1) 100%);
+
+    --list-bg: rgb(88, 88, 88);
+    --list-bg-child: rgba(68, 68, 68);
+
+
+    --paginationPolygon: polygon(3% 0%, 100% 0%, 99.7% 87.7%, 96.5% 100%, 0% 100%, 0% 12.3%);
+    --listPolygon: polygon(3.4% 0%, 99.9% 0%, 99.7% 95.7%, 96.4% 100%, 0% 100%, 0% 4.3%);
+    --pollPolygon: polygon(4.4% 0%, 100% 0%, 99.7% 68.7%, 95.1% 100%, 0% 100%, 0% 30.3%);
+    --settingsPolygon: polygon(3.2% 0%, 100% 0%, 100% 90.7%, 96.5% 100%, 0% 100%, 0% 9.6%);
+}
+
+body{
+    main{
+        border-image: url(https://sandwichsgarage.neocities.org/imgs/EFCOREHeaderBorder.svg) 35% 11% / 40px round;
+        border-radius: 20px;
+        .headerbar{
+            background-color: var(--bg-dark);
+            padding: 20px;
+            border-image: url(https://sandwichsgarage.neocities.org/imgs/EFCOREHeaderBorderStuds.svg) 30% 9% / 30px round;
+            border-radius: 20px;
+        }        
+        nav{
+            gap: 4px;
+            a{
+                flex-grow: 1;
+                border: 2px solid var(--border-colour);
+                span{
+                    justify-content: center;
+                    align-items: center;
+                }
+            }                
+        }
+        .primary-content{
+            .articles-container{
+                .list.articles{
+                    margin-left: -5px;
+                    padding: 30px 5px 30px 5px;
+                    border-image: url(https://sandwichsgarage.neocities.org/imgs/GGIMGBorder.svg) 120 / 30px round;
+                    clip-path: var(--listPolygon);
+                }
+                .list.articles.gallery{
+                    padding: 30px 5px 30px 5px;
+                    border-image: url(https://sandwichsgarage.neocities.org/imgs/GGIMGBorder.svg) 141 / 30px round;
+                    --listPolygon: polygon(3.5% 0%, 99.9% 0%, 99.8% 96.6%, 96.4% 100%, 0% 100%, 0% 3.5%);
+                }
+            }
+            .asidelist{
+                .wip{
+                    background-color: var(--bg-dark);
+                    padding: 10px;
+                    border-image: url(https://sandwichsgarage.neocities.org/imgs/EFCOREHeaderBorder.svg) 35% 11% / 45px round;
+                    border-radius: 20px;
+                }
+            }
+        }
+        .list:not(.articles){
+            padding: 10px;
+            border-image: url(https://sandwichsgarage.neocities.org/imgs/EFCOREHeaderBorder.svg) 35% 11% / 45px round;
+            border-radius: 20px;
+        }
+        .list:not(.gallery) a:nth-child(n){
+            background-color: var(--list-bg-child);
+        }
+        .list:not(.gallery) a:nth-child(2n){
+            background-color: var(--list-bg);
+        }
+        .polls-container{
+            .list{
+                clip-path: none;
+                padding: 10px;
+                border-image: url(https://sandwichsgarage.neocities.org/imgs/EFCOREHeaderBorder.svg) 35% 11% / 25px round;
+                border-radius: 10px;
+            }
+        }
+        .game-container{
+            .game-content{
+                .info{
+                    border-image: url(https://sandwichsgarage.neocities.org/imgs/EFCOREHeaderBorder.svg) 35% 11% / 25px round;
+                    border-radius: 10px;
+                }
+            }
+        }
+        .pagination{
+            padding: 10px;
+            background-color: var(--bg-dark);
+            border-image: url(https://sandwichsgarage.neocities.org/imgs/GGIMGBorder.svg) 26% 35% / 40px round;
+            clip-path: var(--paginationPolygon); 
+        }
+        .spacer {
+            padding: 1px;
+            border-top: 1px solid var(--border-colour);
+        }
+        .user-details{
+            background: var(--bg-dark);
+            border-radius: 20px;
+            padding: 15px;
+            border-image: url(https://sandwichsgarage.neocities.org/imgs/EFCOREHeaderBorder.svg) 35% 11% / 45px round;
+        }
+        .settings{
+            .tab-btns{                
+                margin-left: 30px;
+                .tabbtn.sel{
+                border: 1px solid #b9ae96;
+                margin-bottom: 2px;
+                }
+                .tabbtn{
+                    border: 1px solid #b9ae96;
+                }
+            }
+            .tabs-container{
+                border: none;
+                padding-top: 40px;
+                padding-bottom: 40px;
+                border-image: url(https://sandwichsgarage.neocities.org/imgs/GGIMGBorder.svg) 26% 35% / 40px round;
+                clip-path: var(--settingsPolygon);
+            }
+        }
+        div.settings{
+            section{
+                border-image: url(https://sandwichsgarage.neocities.org/imgs/EFCOREHeaderBorder.svg) 35% 11% / 25px round;
+                border-radius: 20px;
+            }
+        }
+    }
+}
+body::after {
+    background-blend-mode:soft-light;
+    background: center / cover url(https://images.pexels.com/photos/4541011/pexels-photo-4541011.jpeg),
+     center / cover no-repeat url(https://sandwichsgarage.neocities.org/imgs/EFCOREbg.svg)
+    ;
+    filter: brightness(50%) contrast(120%);
+}
+@media screen and (max-width:775px) {
+    :root{
+        --paginationPolygon: polygon(7% 0%, 100% 0%, 99.7% 87.7%, 93.5% 100%, 0% 100%, 0% 12.3%);
+        --listPolygon: polygon(5.4% 0%, 99.9% 0%, 99.7% 96.3%, 94.8% 100%, 0% 100%, 0% 3.8%);
+        --pollPolygon: polygon(7.1% 0%, 100% 0%, 99.7% 68.7%, 92.5% 100%, 0% 100%, 0% 30.3%);
+        --settingsPolygon: polygon(7.7% 0%, 100% 0%, 100% 90%, 92.7% 100%, 0% 100%, 0% 9.6%);
+    }
+}

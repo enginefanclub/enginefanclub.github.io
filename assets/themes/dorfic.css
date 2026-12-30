@@ -162,13 +162,16 @@ section,
 .profile,
 .lb-table .head,
 h2 {
-
+    color: white;
+    display: block;
     background: #db6e00;
     background: linear-gradient(0deg, rgba(219, 110, 0, 1) 0%, rgba(255, 128, 0, 1) 56%, rgba(252, 165, 78, 1) 100%);
     border: 1px solid rgb(197, 128, 0);
     box-shadow: inset 0px 0px 1px black;
-    border-radius: 5px;
-
+    padding: 5px 15px !important;
+    border-radius: 20px 0px 20px 0px;
+    width: fit-content;
+    margin: 5px 10px;
     * {
         color: white;
     }
@@ -178,15 +181,6 @@ h2 {
 .info hr {
     border: none;
     border-top: 2px dashed #d46a00;
-}
-
-h2 {
-    color: white;
-    padding: 5px 15px !important;
-    border-radius: 20px 0px 20px 0px;
-    width: fit-content;
-    display: block;
-    margin: 5px 10px;
 }
 
 .space-between h2 {
